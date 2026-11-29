@@ -58,6 +58,7 @@ def build(S, BL, NEWS):
 <h1 class="sec">{e(t["name"])}</h1>
 <p class="muted">{e(t["intro"])}</p>
 <div class="hubnav">{nav}</div>
+{f'<p><a class="btn" href="https://www.youtube.com/playlist?list={e(t["playlist"])}" target="_blank" rel="noopener">Watch the playlist: {e(t["playlist_title"])}</a></p>' if t.get("playlist") else ''}
 {f'<h2 class="sub">Briefings</h2><div class="grid">{vcards}</div>' if vcards else ''}
 {f'<h2 class="sub">Latest news</h2><div class="tnews">{ncards}</div>' if ncards else ''}
 {f'<h2 class="sub">Shorts</h2><div class="grid shorts">{scards}</div>' if scards else ''}
