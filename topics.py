@@ -17,9 +17,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CSS = """<style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:18px 0 34px}
 .card{display:block;background:var(--navy2);border:1px solid var(--slate);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--white)}
-.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .card span{display:block;padding:12px 14px;font:600 19px/1.25 "Barlow Condensed",sans-serif}
-.card.short img{aspect-ratio:9/16;max-height:340px}
+.card.short img{aspect-ratio:9/16;height:auto}
+.grid.shorts{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .tnews{display:grid;gap:12px;margin:18px 0 34px}
 .tnews a{display:block;background:var(--navy2);border:1px solid var(--slate);border-left:4px solid var(--amber);border-radius:10px;padding:12px 16px;color:var(--white);text-decoration:none}
 .tnews small{display:block;color:var(--amber);font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
@@ -59,7 +60,7 @@ def build(S, BL, NEWS):
 <div class="hubnav">{nav}</div>
 {f'<h2 class="sub">Briefings</h2><div class="grid">{vcards}</div>' if vcards else ''}
 {f'<h2 class="sub">Latest news</h2><div class="tnews">{ncards}</div>' if ncards else ''}
-{f'<h2 class="sub">Shorts</h2><div class="grid">{scards}</div>' if scards else ''}
+{f'<h2 class="sub">Shorts</h2><div class="grid shorts">{scards}</div>' if scards else ''}
 <p class="muted">Maps and explainers on this topic: <a href="{e(t["url"])}" target="_blank" rel="noopener">our Pinterest board</a>. Every claim is sourced; see our <a href="/standards/">standards</a>.</p>"""
         path = f'/topics/{t["slug"]}/'
         items = [{"@type": "ListItem", "position": i + 1, "url": S["url"] + (BL.get(v["id"]) or "/"), "name": v["title"]}
