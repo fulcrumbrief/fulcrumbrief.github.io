@@ -104,6 +104,8 @@ import news  # noqa: E402
 NEWS = news.build(S)  # /news/ page + latest items for the home page
 import topics  # noqa: E402
 TOPICS = topics.build(S, BL, NEWS)  # /topics/<slug>/ hub pages (29 Nov 2026)
+import feed  # noqa: E402
+feed.build(S, BL, NEWS)  # /feed.xml + /news/feed.xml (29 Nov 2026)
 V = S["videos"]
 lead = V[0]
 
