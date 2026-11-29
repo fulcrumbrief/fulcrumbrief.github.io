@@ -167,6 +167,7 @@ page = f'''<!doctype html>
 <title>Fulcrum Brief | {e(S["tagline"])}</title>
 <meta name="description" content="{e(S["description"])}">
 <meta name="p:domain_verify" content="{S["pinterest_verify"]}"/>
+{briefings.analytics_head(S)}
 <link rel="canonical" href="{S["url"]}/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Fulcrum Brief articles" href="{S["medium_feed"]}">

@@ -281,5 +281,7 @@
   ],
   "corrections_policy": "If we get a fact wrong, we fix it in public. Write to us with the video, the timestamp and what is wrong. A confirmed error is corrected in the video description and on the briefing page, and logged below with the date and what changed. Corrections are never made silently.",
   "corrections": []
- }
+ },
+ "goatcounter": "",
+ "gsc_verify": ""
 }

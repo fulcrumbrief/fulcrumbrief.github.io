@@ -228,6 +228,18 @@ def gather(S):
     return [(v, cache[v["id"]]) for v in vids if cache[v["id"]].get("summary") and cache[v["id"]].get("public", True)]
 
 
+
+# ---------- site analytics (host OK 29 Nov 2026) ----------
+def analytics_head(S):
+    """GoatCounter (cookie-free, no consent banner) + Google Search Console verification.
+    Both stay off until the codes are set in site.json ("goatcounter", "gsc_verify")."""
+    out = []
+    if S.get("gsc_verify"):
+        out.append(f'<meta name="google-site-verification" content="{e(S["gsc_verify"])}">')
+    if S.get("goatcounter"):
+        out.append(f'<script data-goatcounter="https://{e(S["goatcounter"])}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>')
+    return chr(10).join(out)
+
 # ---------- page shell ----------
 def shell(S, title, desc, path, body, ld, og_image):
     url = f'{S["url"]}{path}'
@@ -251,6 +263,7 @@ def shell(S, title, desc, path, body, ld, og_image):
 <meta name="twitter:site" content="@FulcrumBrief">
 <meta name="theme-color" content="#0B1622">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{analytics_head(S)}
 </head>
 <body>
 <nav><div class="wrap">
