@@ -102,6 +102,8 @@ import briefings  # noqa: E402
 BL = briefings.build_all(S)  # video id -> /briefing/<slug>/
 import news  # noqa: E402
 NEWS = news.build(S)  # /news/ page + latest items for the home page
+import topics  # noqa: E402
+TOPICS = topics.build(S, BL, NEWS)  # /topics/<slug>/ hub pages (29 Nov 2026)
 V = S["videos"]
 lead = V[0]
 
@@ -146,7 +148,7 @@ short_cards = "\n".join(f'''      <a class="short" href="https://www.youtube.com
         <span>{e(s["title"])}</span>
       </a>''' for s in S["shorts"])
 
-topic_cards = "\n".join(f'''      <a class="topic" href="{e(t["url"])}" target="_blank" rel="noopener">
+topic_cards = "\n".join(f'''      <a class="topic" href="{TOPICS.get(t.get("slug"), t["url"])}">
         <img src="img/{t["img"]}" alt="{e(t["name"])} map" loading="lazy" width="960" height="540">
         <div><h3>{e(t["name"])}</h3><p>{e(t["text"])}</p></div>
       </a>''' for t in S["topics"])

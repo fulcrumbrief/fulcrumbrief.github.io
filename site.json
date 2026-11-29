@@ -171,25 +171,37 @@
    "name": "Ukraine & Russia",
    "img": "topic-russia.jpg",
    "text": "The front, the refinery war, NATO's eastern flank and what Moscow actually says.",
-   "url": "https://www.pinterest.com/fulcrumbrief/ukraine-russia/"
+   "url": "https://www.pinterest.com/fulcrumbrief/ukraine-russia/",
+   "slug": "ukraine-russia",
+   "intro": "Russia's war on Ukraine, NATO's eastern flank and the war on Russia's oil: what is changing at the front and in Moscow, and what it means for energy prices and security in the US and Europe.",
+   "match": "ukrain|russia|kremlin|moscow|putin|nato|kaliningrad|baltic|zelensky|refiner|crimea"
   },
   {
    "name": "Middle East & Iran",
    "img": "topic-mideast.jpg",
    "text": "Iran, Israel, Hormuz and the Red Sea: where the carriers are and why it matters.",
-   "url": "https://www.pinterest.com/fulcrumbrief/middle-east-iran/"
+   "url": "https://www.pinterest.com/fulcrumbrief/middle-east-iran/",
+   "slug": "middle-east-iran",
+   "intro": "Iran, Israel, the Gulf, Hormuz and the Red Sea: where the US Navy is, how the shipping lanes are holding, and what it means for oil and gas prices.",
+   "match": "iran|israel|hormuz|red sea|houthi|gulf|saudi|iraq|middle east|gaza|lebanon|yemen|suez|tehran"
   },
   {
    "name": "China & Taiwan",
    "img": "topic-china.jpg",
    "text": "Beijing's drills, the US Navy's reach and the lessons China is learning.",
-   "url": "https://www.pinterest.com/fulcrumbrief/china-taiwan/"
+   "url": "https://www.pinterest.com/fulcrumbrief/china-taiwan/",
+   "slug": "china-taiwan",
+   "intro": "Beijing's pressure on Taiwan, the US Navy in the Pacific and the South China Sea: drills, blockade scenarios, and what a crisis would mean for chips and trade.",
+   "match": "china|chinese|taiwan|beijing|\\bpla\\b|south china sea|\\bxi\\b|pacific|philippin|japan|cambodia"
   },
   {
    "name": "War & your money",
    "img": "topic-oil.jpg",
    "text": "How a war far away shows up in prices, markets and your savings.",
-   "url": "https://www.pinterest.com/fulcrumbrief/oil-energy-prices/"
+   "url": "https://www.pinterest.com/fulcrumbrief/oil-energy-prices/",
+   "slug": "war-and-your-money",
+   "intro": "How wars far away show up at home: fuel, power bills, shipping, inflation, markets and defense budgets, explained with sourced numbers.",
+   "match": "\\boil\\b|\\bgas\\b|diesel|gasoline|price|inflation|market|stock|shipping|fertili|economy|\\bcost|bills?\\b|money|energy|barrel|fuel|ration"
   }
  ],
  "numbers": [
