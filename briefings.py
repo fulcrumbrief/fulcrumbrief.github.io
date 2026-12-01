@@ -101,8 +101,23 @@ PUBLIC = [
     (re.compile(r"Built by the host in vidIQ.*$", re.I), "Fulcrum Brief (own design)"),
     (re.compile(r"^`?thumbnail\.png`?:? made by the host with vidIQ.*$", re.I), "Thumbnail: Fulcrum Brief (own design)."),
     (re.compile(r"\bvidIQ\b ?", re.I), ""),
+    # Internal paths and notes never reach public pages (host 1 Dec 2026).
+    (re.compile(r"\s*\(via `[^`]*`\)", re.I), ""),
+    (re.compile(r"from the research file \(`[^`]*`\)", re.I), "from the sources below"),
+    (re.compile(r"comes from `[^`]*`", re.I), "comes from the sources below"),
+    (re.compile(r"Full fact base with labels \([^)]*\):\s*`[^`]*`\.?\s*", re.I), ""),
+    (re.compile(r"\s*\(host rule[^)]*\)", re.I), ""),
+    (re.compile(r"per Library/LEDGER\.csv", re.I), "licensed for this video"),
+    (re.compile(r"see `Fulcrum-Brief/[^`]*`", re.I), "credited with the photo"),
+    (re.compile(r"the host'?s own photo", re.I), "the presenter's own photo"),
+    (re.compile(r"the host'?s SZ Whooshes & Risers pack(\s*\((owned|bought[^)]*)\))?", re.I), "SZ Whooshes & Risers pack (licensed)"),
+    (re.compile(r"the free library in video-system/assets/sfx", re.I), "free sound-effect libraries"),
+    (re.compile(r"\s*\((downloaded; )?final use replaced by a pill\)", re.I), ""),
+    (re.compile(r"`?\b[\w.-]+\.(?:mp4|mov|wav|mp3)`?(?:,\s*)?", re.I), ""),
+    (re.compile(r"`[^`]*(?:/|\\|\.md|\.csv|\.py|\.json)[^`]*`", re.I), ""),
 ]
-DROP_LINE = re.compile(r"^(\|\s*)?(not used|downloaded, not used)|no intro sting in this video|^\*\*?note", re.I)
+DROP_LINE = re.compile(r"^(\|\s*)?(not used|downloaded, not used)|no intro sting in this video|^\*\*?note"
+                       r"|^(-\s*)?\*\*(edit notes?|not in the research file)|script system|the host (also )?read", re.I)
 
 
 def public(s):
@@ -123,7 +138,7 @@ def parse_sources(md):
         drop = [i for i, h in enumerate(head) if h.lower() == "file" and len(head) >= 3]
         keep = [i for i in range(len(head)) if i not in drop]
         h = "".join(f"<th>{e(head[i])}</th>" for i in keep)
-        b = "".join("<tr>" + "".join(f"<td>{md_inline(public(r[i]))}</td>" for i in keep if i < len(r)) + "</tr>" for r in body)
+        b = "".join("<tr>" + "".join(f"<td>{md_inline(public(r[i]).strip() or ('Video footage' if i == keep[0] else ''))}</td>" for i in keep if i < len(r)) + "</tr>" for r in body)
         out.append(f'<div class="tbl"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>')
         table.clear()
 
@@ -141,7 +156,7 @@ def parse_sources(md):
             continue
         if not intro_done:
             if s and not INTERNAL.search(s):
-                out.append(f'<p class="muted">{md_inline(s)}</p>')
+                out.append(f'<p class="muted">{md_inline(public(s))}</p>')
             continue
         if s.startswith("|"):
             table.append(s)
