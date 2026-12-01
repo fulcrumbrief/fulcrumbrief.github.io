@@ -62,7 +62,7 @@ def build(S, BL, NEWS):
 {f'<h2 class="sub">Briefings</h2><div class="grid">{vcards}</div>' if vcards else ''}
 {f'<h2 class="sub">Latest news</h2><div class="tnews">{ncards}</div>' if ncards else ''}
 {f'<h2 class="sub">Shorts</h2><div class="grid shorts">{scards}</div>' if scards else ''}
-<p class="muted">Maps and explainers on this topic: <a href="{e(t["url"])}" target="_blank" rel="noopener">our Pinterest board</a>. Every claim is sourced; see our <a href="/standards/">standards</a>.</p>"""
+<p class="muted">Maps and explainers on this topic: <a href="{e(t["url"])}" target="_blank" rel="noopener">our Pinterest board</a>. How we source: our <a href="/standards/">standards</a>.</p>"""
         path = f'/topics/{t["slug"]}/'
         items = [{"@type": "ListItem", "position": i + 1, "url": S["url"] + (BL.get(v["id"]) or "/"), "name": v["title"]}
                  for i, v in enumerate(vids)]

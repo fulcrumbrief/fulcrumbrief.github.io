@@ -321,7 +321,6 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <span class="pillbadge">Every claim checked</span>
     <h1>Every war has a <span>pivot point.</span></h1>
     <p class="lead">{e(S["description"])}</p>
     <div class="ctas">
@@ -388,7 +387,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <section id="method">
     <div class="sechead"><h2 class="sec">How we <span>work</span></h2></div>
     <div class="method">
-      <div><span class="n">01</span><h3>Every claim checked</h3><p>Numbers come from named sources, shown on screen and listed in every description. Claims are labelled as claims.</p></div>
+      <div><span class="n">01</span><h3>Named sources</h3><p>Numbers come from named sources, shown on screen and listed in every description. Claims are labelled as claims.</p></div>
       <div><span class="n">02</span><h3>Straight from the source</h3><p>We read the originals from every side, in their own language. Quoted word for word, translated faithfully, then tested against independent evidence.</p></div>
       <div><span class="n">03</span><h3>What it costs you</h3><p>Every story ends on everyday life: the pump, groceries, markets, security. Why a war far away reaches your house.</p></div>
     </div>

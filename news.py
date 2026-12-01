@@ -125,7 +125,7 @@ def build(S):
     body = f"""{CSS}
 <span class="kicker">Newsroom</span>
 <h1 class="sec">Latest <span>news</span></h1>
-<p class="muted">Every news brief we publish across our pages, in one place. Verified and sourced; claims are labelled. Follow us on {links}.</p>
+<p class="muted">Every news brief we publish across our pages, in one place. Follow us on {links}.</p>
 <div class="news">
 {chr(10).join(item_html(n) for n in items) or '<p class="muted">News is on its way.</p>'}
 </div>"""

@@ -294,7 +294,8 @@ def briefing_page(S, v, c):
     title = c.get("title") or v["title"]
     secs_total = c.get("seconds") or 0
     chapters = [tuple(x) for x in c.get("chapters", [])]
-    summary = c["summary"]
+    # Drop the repeated "Every claim is checked..." sentence from summaries (host 1 Dec 2026: said too often; the standards page covers it).
+    summary = [p for p in (re.sub(r"\s*Every claim is checked[^.]*\.", "", x, flags=re.I).strip() for x in c["summary"]) if p]
     desc = summary[0][:300].rsplit(" ", 1)[0] + "…" if len(summary[0]) > 300 else summary[0]
     pub = (c.get("published") or "")[:10]
     thumb = f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg"
@@ -322,15 +323,19 @@ def briefing_page(S, v, c):
                    f'<span>{st // 60}:{st % 60:02d}</span>{e(label)}</a></li>' for st, label in chapters)
     notes = "".join(f"<p>{e(p)}</p>" for p in c.get("notes", []))
     trans = transcript_html(c.get("cues", []), chapters, vid)
-    datestr = ""
-    if pub:
-        y, mo, d = pub.split("-")
-        datestr = f'{int(d)} {["January","February","March","April","May","June","July","August","September","October","November","December"][int(mo)-1]} {y}'
+    # Publication line like a news outlet (host 1 Dec 2026): US date and time in ET, machine-readable <time>.
+    stamp = ""
+    if c.get("published"):
+        import datetime as _dt, zoneinfo as _zi
+        t = _dt.datetime.fromisoformat(c["published"].replace("Z", "+00:00")).astimezone(_zi.ZoneInfo("America/New_York"))
+        h = t.hour % 12 or 12
+        label = f'{t:%B} {t.day}, {t.year} · {h}:{t:%M} {"a.m." if t.hour < 12 else "p.m."} ET'
+        stamp = f'<time datetime="{t.isoformat()}">Published {label}</time>'
     body = f'''<article>
   <a class="back" href="/#briefings">← All briefings</a>
-  <span class="kicker">Briefing{" · " + datestr if datestr else ""}{f" · {secs_total // 60} min" if secs_total else ""}</span>
+  <span class="kicker">Briefing{f" · {secs_total // 60} min" if secs_total else ""}</span>
   <h1>{e(title)}</h1>
-  <p class="byline">Presented by <a href="/#about">{e(S["host"]["name"])}</a> · <a href="/standards/">Every claim checked</a></p>
+  <p class="byline">By <a href="/#about">{e(S["host"]["name"])}</a>{" · " + stamp if stamp else ""}</p>
   <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{e(title)}" loading="lazy" allowfullscreen
     allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe></div>
   <div class="cols">
