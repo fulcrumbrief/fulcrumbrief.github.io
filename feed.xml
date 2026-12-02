@@ -5,9 +5,23 @@
   <link>https://fulcrumbrief.github.io/</link>
   <description>Every war has a pivot point: the moment the balance of power moves. Fulcrum Brief explains the wars and crises shaping the world with maps and sourced numbers, and shows what each one costs you.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 01 Dec 2026 17:15:05 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 20:00:19 +0000</lastBuildDate>
   <atom:link href="https://fulcrumbrief.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://fulcrumbrief.github.io/logo.png</url><title>Fulcrum Brief</title><link>https://fulcrumbrief.github.io/</link></image>
+  <item>
+    <title>If Russia Uses ONE Nuclear Weapon: The First 24 Hours</title>
+    <link>https://fulcrumbrief.github.io/briefing/russia-nuclear-scenario/</link>
+    <guid isPermaLink="true">https://fulcrumbrief.github.io/briefing/russia-nuclear-scenario/</guid>
+    <pubDate>Wed, 02 Dec 2026 20:00:19 +0000</pubDate>
+    <description>Hour by hour, from public statements: what Washington, Beijing and NATO&#x27;s eastern flank would do in the first 24 hours after one Russian nuclear strike in Ukraine. A scenario, labelled as one.</description>
+  </item>
+  <item>
+    <title>Strait of Hormuz: Iran&#x27;s navy says another tanker caught fire early Wednesday after hitting a mine in the east…</title>
+    <link>https://fulcrumbrief.github.io/news/#n-3n3pfwf4mbc2e</link>
+    <guid isPermaLink="false">fulcrumbrief-news-3n3pfwf4mbc2e</guid>
+    <pubDate>Wed, 02 Dec 2026 18:40:04 +0000</pubDate>
+    <description>Strait of Hormuz: Iran&#x27;s navy says another tanker caught fire early Wednesday after hitting a mine in the eastern strait (Reuters). A US official told ABC News that Iran&#x27;s latest claims are false. 🧵</description>
+  </item>
   <item>
     <title>In late 2022, US intelligence put the odds that Russia would use a nuclear weapon in Ukraine at 50%, up from 5…</title>
     <link>https://fulcrumbrief.github.io/news/#n-3n3mqpivtpw2f</link>
@@ -436,24 +450,6 @@ Trump opened on nuclear arms. The three are &quot;uniquely positioned to discuss
 (File photo: Trump and Putin, Alaska 2025) Xi, per Chinese state media, called for nuclear weapons to be banned and destroyed outright. Putin wanted energy security and the war in Ukraine on the table. No agreement had been announced as of the opening remarks. What to watch: anything concrete on Ukraine, and whether arms talks get a format and a date.
 
 CNBC: cnbc.com/2026/11/19/...</description>
-  </item>
-  <item>
-    <title>None of the published NATO war games start with tanks.
-
-A leaked German scenario (via Euronews, Jan 2024) open…</title>
-    <link>https://fulcrumbrief.github.io/news/#n-3n2od5swhag23</link>
-    <guid isPermaLink="false">fulcrumbrief-news-3n2od5swhag23</guid>
-    <pubDate>Thu, 19 Nov 2026 14:52:41 +0000</pubDate>
-    <description>None of the published NATO war games start with tanks.
-
-A leaked German scenario (via Euronews, Jan 2024) opens with cyberattacks and a story about mistreated Russian speakers. The troops move later, next to the Suwalki Gap.</description>
-  </item>
-  <item>
-    <title>The First 72 Hours of a Russia-NATO War</title>
-    <link>https://fulcrumbrief.github.io/briefing/russia-nato-war/</link>
-    <guid isPermaLink="true">https://fulcrumbrief.github.io/briefing/russia-nato-war/</guid>
-    <pubDate>Wed, 18 Nov 2026 20:00:32 +0000</pubDate>
-    <description>What the published war games show about the first three days, and why the weak spot is time, not tanks.</description>
   </item>
 </channel>
 </rss>
