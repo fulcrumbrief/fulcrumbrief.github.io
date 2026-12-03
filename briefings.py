@@ -418,7 +418,7 @@ def briefing_page(S, v, c):
 def standards_page(S):
     st = S["standards"]
     corr = st.get("corrections", [])
-    corr_html = ("<ul>" + "".join(f"<li><b>{e(x['date'])}</b> · <a href=\"{e(x['url'])}\">{e(x['video'])}</a>: {e(x['text'])}</li>" for x in corr) + "</ul>"
+    corr_html = ("<ul>" + "".join((f"<li><b>{e(x['date'])}</b> · " + (f"<a href=\"{e(x['url'])}\">{e(x['video'])}</a>" if x.get('url') else f"<b>{e(x['video'])}</b>") + f": {e(x['text'])}</li>") for x in corr) + "</ul>"
                  if corr else "<p>No corrections so far. If we get something wrong, it is logged here with the date and what changed.</p>")
     blocks = "".join(f'<div class="std"><h2>{e(b["h"])}</h2>' + "".join(f"<p>{e(p)}</p>" for p in b["p"]) + "</div>" for b in st["sections"])
     body = f'''<article>
