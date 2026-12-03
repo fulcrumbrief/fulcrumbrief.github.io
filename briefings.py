@@ -496,16 +496,38 @@ footer a{color:var(--steel)}
 '''
 
 
+def write_news_sitemap(S, news):
+    """Google News sitemap (3 Dec 2026): briefings published in the last 2 days (Google ignores older ones).
+    An empty urlset is valid between releases."""
+    import datetime as _d
+    now = _d.datetime.now(_d.timezone.utc)
+    rows = []
+    for path, pub, title in news:
+        if not pub:
+            continue
+        t = _d.datetime.fromisoformat(pub.replace("Z", "+00:00"))
+        if t > now or now - t > _d.timedelta(days=2):
+            continue
+        rows.append(f"  <url><loc>{S['url']}{path}</loc><news:news><news:publication><news:name>Fulcrum Brief</news:name>"
+                    f"<news:language>en</news:language></news:publication>"
+                    f"<news:publication_date>{t.isoformat()}</news:publication_date>"
+                    f"<news:title>{e(title)}</news:title></news:news></url>")
+    open(os.path.join(HERE, "news-sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
+
+
 def build_all(S):
     pages = gather(S)
     open(os.path.join(HERE, "page.css"), "w", encoding="utf-8").write(PAGE_CSS)
-    written, links = [], {}
+    written, links, news = [], {}, []
     for v, c in pages:
         path, page = briefing_page(S, v, c)
         out = os.path.join(HERE, path.strip("/").replace("/", os.sep))
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
         written.append((path, (c.get("published") or "")[:10]))
+        news.append((path, c.get("published") or "", c.get("title") or ""))
         links[v["id"]] = path
     path, page = standards_page(S)
     os.makedirs(os.path.join(HERE, "standards"), exist_ok=True)
@@ -514,7 +536,8 @@ def build_all(S):
     sm = "\n".join(f"  <url><loc>{S['url']}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in urls)
     open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
-    open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\n")
+    open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\nSitemap: {S['url']}/news-sitemap.xml\n")
+    write_news_sitemap(S, news)
     open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(llms_txt(S, pages))
     print(f"briefings: {len(written)} briefing pages, standards page, sitemap ({len(urls)} urls)")
     return links
