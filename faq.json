@@ -1,0 +1,83 @@
+{
+  "_note": "Quick answers per briefing (main system, 3 Dec 2026). Shown at the top of each briefing page and as FAQPage structured data. Every answer restates only what the video's own checked description says; keep it that way.",
+  "russia-nuclear-scenario": [
+    {"q": "What would the US do if Russia used one nuclear weapon in Ukraine?",
+     "a": "Washington has never said it out loud. In September 2022, national security adviser Jake Sullivan warned of \"catastrophic consequences for Russia\" and said the details had been spelled out in private channels. Retired General David Petraeus, speaking for himself, predicted a NATO effort to destroy Russian forces in Ukraine and Crimea without necessarily invoking Article 5."},
+    {"q": "How many tactical nuclear weapons does Russia have?",
+     "a": "About 1,800 smaller, battlefield nuclear weapons, by the latest estimate from the Federation of American Scientists. The U.S. government's own estimate goes as high as 2,000."},
+    {"q": "Did Russia change its nuclear doctrine?",
+     "a": "Yes. The November 2024 update treats aggression by a non-nuclear state \"with the participation or support of a nuclear state\" as a joint attack, and lowered the trigger from a threat to the \"very existence\" of the state to \"a critical threat\" to its sovereignty or territory."}
+  ],
+  "secret-war-global": [
+    {"q": "Why did the Russian convoy to Libya turn back?",
+     "a": "Three Russian cargo ships escorted by the frigate Admiral Golovko turned around near the Strait of Sicily on November 22, 2026, the same day Ukrainian sea drones sank the corvette Merkury in Benghazi harbor, according to three military and security sources who spoke to Reuters."},
+    {"q": "Why does Libya matter to Russia?",
+     "a": "Since Bashar al-Assad fell in December 2024, Libya has become Russia's stepping stone into Africa. The tracking group C4ADS logged 75 flights to Mali, Burkina Faso and Niger over 19 months, running disproportionately through Libya. Security sources say the convoy's vehicles may have been meant for Russia's Africa Corps or for Khalifa Haftar's forces."},
+    {"q": "What happened to the Sparta II in the Gulf of Finland?",
+     "a": "The day before Benghazi, drones set the Kaliningrad-bound cargo ship Sparta II on fire. It belongs to Oboronlogistics, a company run by Russia's Ministry of Defense. Finland's military says Ukraine was likely behind it; Kyiv hasn't claimed it."}
+  ],
+  "taiwan-blockade": [
+    {"q": "How would a Chinese blockade of Taiwan start?",
+     "a": "Probably not with an invasion. CSIS studies model a coast guard \"quarantine\": Beijing declares enhanced customs inspection rules, then boardings begin around ports such as Kaohsiung. CSIS notes a quarantine \"is not a declaration of war against Taiwan.\" China's December 2025 \"Justice Mission\" drills simulated a blockade of Taiwan's major ports."},
+    {"q": "How long could Taiwan last under a blockade?",
+     "a": "Taiwan's Ministry of Economic Affairs puts its reserves at about 10 to 11 days of natural gas, about 39 days of coal and about 146 days of oil. In the CSIS \"Lights Out?\" wargame, electricity falls to about 20% within two months without preparation."},
+    {"q": "Would the US defend Taiwan against a blockade?",
+     "a": "Nobody is sure. In a CSIS survey, only 13% of U.S. experts and 9% of Taiwan experts were \"completely confident\" the U.S. would intervene militarily. A coast guard quarantine with white-hulled ships is harder to answer with gray-hulled warships than an invasion."}
+  ],
+  "oil-gates": [
+    {"q": "How much oil goes through the Strait of Hormuz now?",
+     "a": "Flows fell from 21.6 million barrels a day to 4.9 million (U.S. Energy Information Administration, Q4 2025 to Q2 2026)."},
+    {"q": "What is the backup route if Hormuz is closed?",
+     "a": "Saudi Arabia's East-West pipeline, about 750 miles (1,200 km) from the Gulf coast to Yanbu on the Red Sea, with 7 million barrels a day of capacity. In November 2026 the Houthis claimed drone strikes on its pumping stations (not confirmed), and Bab el-Mandeb, the Red Sea's southern gate, came under threat."},
+    {"q": "What has the Iran war done to US fuel prices?",
+     "a": "Brent rose from about $72 before the war to $95.34 on November 16, 2026, U.S. diesel hit records above $6 a gallon, and regular gas was near $4.10 (AAA). Shipping costs hit twice: once at the pump and again in the price of goods."}
+  ],
+  "war-preparedness": [
+    {"q": "What is the Pentagon's FORTRESS plan?",
+     "a": "A plan launched by Defense Secretary Pete Hegseth on September 30, 2026 to keep US military bases powered \"if an adversary takes down the grid.\" According to Fox News Digital, internal documents set a 90-day target for every major base, with up to $2.2 billion for microreactors at 5 Army bases."},
+    {"q": "What did NATO tell its members to prepare for?",
+     "a": "NATO published its civil resilience requirements on September 17, 2026: keep the government running, keep energy and communications up, and stockpile blood and medicine. A NATO official told Reuters there was \"no imminent threat of attack.\""},
+    {"q": "How many days of supplies should a household keep?",
+     "a": "FEMA advises 72 hours in the United States. Britain's Be Ready campaign asks for three days, the European Union 72 hours, and Germany up to 10 days, with about 3 liters of water per person per day, food that needs no cooking, a flashlight, a radio, a power bank and cash."}
+  ],
+  "russia-oil-war": [
+    {"q": "How much of Russia's oil refining has Ukraine hit?",
+     "a": "In one week in November 2026, drone strikes disrupted nine of Russia's 35 major refineries, about 2.2 million barrels a day or roughly 30% of capacity, according to Reuters. The International Energy Agency counted one refinery hit every three days from January to August 2026."},
+    {"q": "Is Russia's war budget running out of money?",
+     "a": "It is under strain, not collapsing. Oil and gas revenue fell 14.1% from January to October 2026 and the deficit is heading for 5.2 trillion rubles against a 3.8 trillion plan. But crude exports rose by 500,000 barrels a day and Moscow raised VAT to 22%."},
+    {"q": "How do the refinery strikes affect US diesel prices?",
+     "a": "U.S. diesel hit a record $6.52 a gallon on September 22, 2026. Farm diesel rose from $3.01 to $5.61, about $2,227 more per corn farm, and Washington set up an $8 billion federal farm fuel program. This is analysis of prices, not financial advice."}
+  ],
+  "russia-nato-war": [
+    {"q": "How fast could Russia reach the Baltic capitals?",
+     "a": "RAND's Baltic war games found Russian forces at the edge of Tallinn and Riga within 60 hours. In a December 2025 war game by Die Welt and Germany's military university in Hamburg, Russia took the Lithuanian city of Marijampole in three days while the allies argued over Article 5."},
+    {"q": "Does Article 5 force the US to go to war?",
+     "a": "Not automatically. Article 5 of the North Atlantic Treaty says each ally takes \"such action as it deems necessary, including the use of armed force.\" Each country decides its own response, which is why the speed of allied decisions matters so much in every war game."},
+    {"q": "What would a Russia-NATO war cost an American household?",
+     "a": "Bloomberg Economics estimates about $1.5 trillion in the first year. As a guide, US gas went from $3.54 to $5.02 a gallon in 2022 and Brent passed $100. About 68,000 U.S. troops are in Europe. There has been no draft since 1973; the Selective Service system still exists."}
+  ],
+  "trump-china-carriers": [
+    {"q": "Are there US aircraft carriers near Taiwan?",
+     "a": "As of the US Naval Institute's fleet tracker dated November 9, 2026, none was deployed near China: two were in the Arabian Sea and USS Theodore Roosevelt had left Singapore heading west. The Iran war pulled them away, starting with USS George Washington leaving Japan in August."},
+    {"q": "How many Tomahawk missiles has the US used in the Iran war?",
+     "a": "More than 850 Tomahawk cruise missiles in the first four weeks, according to The Washington Post. CSIS estimated in late July that most of the prewar Patriot and THAAD interceptor stock had been used."},
+    {"q": "What is China's navy doing around Taiwan?",
+     "a": "Taiwan says more than 100 Chinese ships are at sea around the island, with the carriers Fujian and Liaoning active and \"area denial\" drills described by Taiwan's defense minister (Reuters)."}
+  ],
+  "trump-iran-decision": [
+    {"q": "What are Trump's options on Iran?",
+     "a": "The Wall Street Journal reports three camps: Vice President JD Vance and envoy Steve Witkoff want a negotiated end; Marco Rubio and Scott Bessent want tighter sanctions and a longer blockade; Pete Hegseth, Adm. Brad Cooper and Benjamin Netanyahu push for new strikes on Iran's energy, nuclear and missile sites."},
+    {"q": "What is Iran's two-day plan to reopen Hormuz?",
+     "a": "Described by Foreign Minister Abbas Araghchi, it asks Washington to end the blockade, lift sanctions and release frozen funds on day one, with the Strait of Hormuz reopening on day two. Qatar is carrying messages; Rubio called Iran's demands \"outrageous and ridiculous.\""},
+    {"q": "Why does the January Congress deadline matter for Iran?",
+     "a": "Democrats won both chambers on November 3, 2026. The new Congress takes its seats in January with the power to hold hearings and force war-powers votes, and some of Trump's advisers want any major operation launched before then."}
+  ],
+  "ukraine-space-war": [
+    {"q": "What is Russia's Rassvet satellite network?",
+     "a": "Russia's home-grown answer to Starlink, built by Bureau 1440. It has 32 satellites, against Starlink's more than 10,000, and plans 292 by 2027. Ukraine's military intelligence (HUR) says it is already used over Ukraine for military purposes, though coverage still has gaps."},
+    {"q": "Why did Ukraine strike the Progress plant in Samara?",
+     "a": "The Progress Rocket and Space Center builds the rockets that launch Rassvet. Ukraine's FP-5 Flamingo cruise missiles hit it on August 15, part of a campaign against the ground side of Russia's space power that The Guardian says also reached Roscosmos sites in Korolyov and Crimea."},
+    {"q": "Does Ukraine have its own satellites?",
+     "a": "One test satellite so far: Obria Nano, built in Denmark by GomSpace with the Ukrainian firm Himera, reached orbit in October on a SpaceX rideshare. The Guardian says the planned network could grow to about 245 satellites, with no announced price or date."}
+  ]
+}

@@ -40,6 +40,7 @@ aside{position:sticky;top:84px;align-self:start;background:var(--navy2);border:1
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--slate);vertical-align:top}
 th{color:var(--steel);font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.qa{margin:28px 0;padding:20px 24px;border-left:3px solid var(--amber);background:rgba(242,169,0,.06)}.qa h3{margin:14px 0 4px;font-size:1.05rem}.qa p{margin:0}
 details summary{cursor:pointer;list-style:none}
 details summary h2{display:inline-block}
 details summary h2:after{content:" +";color:var(--amber)}

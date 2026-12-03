@@ -17,6 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DELIV = "D:/Claude/Ready-to-Upload"
 CACHE = os.path.join(HERE, "briefings-cache.json")
+FAQ = os.path.join(HERE, "faq.json")  # quick answers per briefing slug (main system, 3 Dec 2026)
 e = html.escape
 SKIP_SECTIONS = ("footage", "photo", "music", "sound", "thumbnail")
 INTERNAL = re.compile(r"vidiq|claude|\bAI\b|host'?s|bought by", re.I)
@@ -298,6 +299,30 @@ def shell(S, title, desc, path, body, ld, og_image):
 '''
 
 
+def faq_for(slug):
+    try:
+        return json.load(open(FAQ, encoding="utf-8")).get(slug, [])
+    except (OSError, ValueError):
+        return []
+
+
+def llms_txt(S, pages):
+    """llms.txt: a plain index for AI crawlers and answer engines (main system, 3 Dec 2026)."""
+    out = ["# Fulcrum Brief", "", "> The pivot points of global power. War and conflict, and what they do to your money and your "
+           "life: hour-by-hour scenarios built on published war games, official documents and named sources. Every claim is "
+           "checked; full sources are listed on each briefing page.", "",
+           f"- Standards and corrections: {S['url']}/standards/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", "",
+           "## Briefings (one per video, with transcript, chapters and full sources)", ""]
+    for v, c in pages:
+        title = c.get("title") or v["title"]
+        first = (c.get("summary") or [""])[0]
+        out.append(f"- [{title}]({S['url']}/briefing/{slug_of(v['code'])}/): {first[:220].rsplit(' ', 1)[0]}...")
+        out += [f"  - Q: {f['q']}" for f in faq_for(slug_of(v["code"]))]
+    out += ["", "## Topics", ""] + [f"- {S['url']}/topics/{t}/" for t in
+            ("ukraine-russia", "middle-east-iran", "china-taiwan", "war-and-your-money")] + [f"- News: {S['url']}/news/", ""]
+    return chr(10).join(out)
+
+
 def host_ld(S):
     h = S["host"]
     return {"@type": "Person", "@id": S["url"] + "/#host", "name": h["name"], "jobTitle": "Host",
@@ -334,7 +359,13 @@ def briefing_page(S, v, c):
             {"@type": "ListItem", "position": 1, "name": "Fulcrum Brief", "item": S["url"] + "/"},
             {"@type": "ListItem", "position": 2, "name": title}]}]}
     ld["@graph"][0] = {k: val for k, val in ld["@graph"][0].items() if val}
-    chap = "".join(f'<li><a href="https://www.youtube.com/watch?v={vid}&amp;t={st}s" target="_blank" rel="noopener">'
+    faqs = faq_for(slug_of(v["code"]))
+    if faqs:
+        ld["@graph"].append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faqs]})
+    quick = ('<section id="quick-answers" class="qa"><h2>Quick answers</h2>' + "".join(
+        f"<h3>{e(f['q'])}</h3><p>{e(f['a'])}</p>" for f in faqs) + "</section>") if faqs else ""
+    chap = "".join(f'<li><a href="https://www.youtube.com/watch?v={vid}&amp;t={st}s" target="_blank" rel="noopener" data-goatcounter-click="yt-chapter-{slug_of(v['code'])}">'
                    f'<span>{st // 60}:{st % 60:02d}</span>{e(label)}</a></li>' for st, label in chapters)
     notes = "".join(f"<p>{e(p)}</p>" for p in c.get("notes", []))
     trans = transcript_html(c.get("cues", []), chapters, vid)
@@ -353,6 +384,7 @@ def briefing_page(S, v, c):
   <p class="byline">By <a href="/#about">{e(S["host"]["name"])}</a>{" · " + stamp if stamp else ""}</p>
   <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{e(title)}" loading="lazy" allowfullscreen
     allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe></div>
+  {quick}
   <div class="cols">
     <div>
       <h2>The briefing</h2>
@@ -362,7 +394,7 @@ def briefing_page(S, v, c):
     <aside>
       <h2>Chapters</h2>
       <ol class="chap">{chap}</ol>
-      <a class="btn" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-goatcounter-click="yt-watch-{slug_of(v['code'])}">Watch on YouTube</a>
     </aside>
   </div>
   <section id="sources"><h2>Sources &amp; resources</h2>
@@ -440,6 +472,7 @@ aside{position:sticky;top:84px;align-self:start;background:var(--navy2);border:1
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--slate);vertical-align:top}
 th{color:var(--steel);font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.qa{margin:28px 0;padding:20px 24px;border-left:3px solid var(--amber);background:rgba(242,169,0,.06)}.qa h3{margin:14px 0 4px;font-size:1.05rem}.qa p{margin:0}
 details summary{cursor:pointer;list-style:none}
 details summary h2{display:inline-block}
 details summary h2:after{content:" +";color:var(--amber)}
@@ -473,5 +506,6 @@ def build_all(S):
     open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
     open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\n")
+    open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(llms_txt(S, pages))
     print(f"briefings: {len(written)} briefing pages, standards page, sitemap ({len(urls)} urls)")
     return links
