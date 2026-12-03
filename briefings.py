@@ -257,7 +257,13 @@ def analytics_head(S):
     return chr(10).join(out)
 
 # ---------- page shell ----------
-def shell(S, title, desc, path, body, ld, og_image):
+def shell(*a, **k):
+    """Every page goes through here. Old links inside live YouTube descriptions still say fulcrumbrief.github.io
+    (descriptions stay as they are, host rule); show the new domain on the site (moved 3 Dec 2026)."""
+    return _shell(*a, **k).replace("fulcrumbrief.github.io", "fulcrumbrief.com")
+
+
+def _shell(S, title, desc, path, body, ld, og_image):
     url = f'{S["url"]}{path}'
     return f'''<!doctype html>
 <html lang="en">
