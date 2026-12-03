@@ -1,4 +1,4 @@
-"""RSS feeds for fulcrumbrief.github.io (29 Nov 2026, discoverability).
+"""RSS feeds for fulcrumbrief.com (29 Nov 2026, discoverability).
 
 /feed.xml       everything: briefings (videos) + news briefs, newest first
 /news/feed.xml  news briefs only

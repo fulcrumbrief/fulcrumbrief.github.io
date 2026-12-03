@@ -1,4 +1,4 @@
-"""Per-video briefing pages + the Standards page + sitemap/robots for fulcrumbrief.github.io (host OK 22 Nov 2026).
+"""Per-video briefing pages + the Standards page + sitemap/robots for fulcrumbrief.com (host OK 22 Nov 2026).
 
 Called from build.py. For every video in site.json that has a "code" (its delivery folder name, e.g.
 "05_2026-11-20_russia-oil-war"), it writes website/briefing/<slug>/index.html with:

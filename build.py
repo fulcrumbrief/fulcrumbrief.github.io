@@ -1,4 +1,4 @@
-"""Build the Fulcrum Brief website (fulcrumbrief.github.io) from site.json + the live Medium feed.
+"""Build the Fulcrum Brief website (fulcrumbrief.com) from site.json + the live Medium feed.
 
   python website/build.py            # writes website/index.html
   python website/build.py --publish  # build, commit and push (GitHub Pages serves it within ~1 min)
