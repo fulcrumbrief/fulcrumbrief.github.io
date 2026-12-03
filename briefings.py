@@ -250,6 +250,7 @@ def analytics_head(S):
     """GoatCounter (cookie-free, no consent banner) + Google Search Console verification.
     Both stay off until the codes are set in site.json ("goatcounter", "gsc_verify")."""
     out = [f'<link rel="alternate" type="application/rss+xml" title="Fulcrum Brief" href="{S["url"]}/feed.xml">']
+    out.append('<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">')
     if S.get("gsc_verify"):
         out.append(f'<meta name="google-site-verification" content="{e(S["gsc_verify"])}">')
     if S.get("bing_verify"):
