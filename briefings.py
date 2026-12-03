@@ -252,6 +252,8 @@ def analytics_head(S):
     out = [f'<link rel="alternate" type="application/rss+xml" title="Fulcrum Brief" href="{S["url"]}/feed.xml">']
     if S.get("gsc_verify"):
         out.append(f'<meta name="google-site-verification" content="{e(S["gsc_verify"])}">')
+    if S.get("bing_verify"):
+        out.append(f'<meta name="msvalidate.01" content="{e(S["bing_verify"])}">')
     if S.get("goatcounter"):
         out.append(f'<script data-goatcounter="https://{e(S["goatcounter"])}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>')
     return chr(10).join(out)
