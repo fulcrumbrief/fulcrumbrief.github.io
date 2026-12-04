@@ -334,7 +334,7 @@ def llms_txt(S, pages):
 
 def host_ld(S):
     h = S["host"]
-    return {"@type": "Person", "@id": S["url"] + "/#host", "name": h["name"], "jobTitle": "Host",
+    return {"@type": "Person", "@id": S["url"] + "/#host", "name": h["name"], "url": S["url"] + "/#about", "jobTitle": "Host",
             "worksFor": {"@id": S["url"] + "/#org"}, "sameAs": h.get("sameAs", [])}
 
 
@@ -358,7 +358,7 @@ def briefing_page(S, v, c):
         {"@type": "VideoObject", "name": title, "description": " ".join(summary)[:4900], "thumbnailUrl": [thumb],
          "uploadDate": c.get("published") or pub, "duration": iso_dur(secs_total) if secs_total else None,
          "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/watch?v={vid}",
-         "publisher": {"@id": S["url"] + "/#org"}, "creator": {"@id": S["url"] + "/#host"},
+         "publisher": {"@id": S["url"] + "/#org"}, "creator": {"@type": "Person", "@id": S["url"] + "/#host", "name": S["host"]["name"], "url": S["url"] + "/#about"},
          "hasPart": clips, "transcript": transcript_text[:20000] or None, "inLanguage": "en"},
         host_ld(S),
         {"@type": "NewsMediaOrganization", "@id": S["url"] + "/#org", "name": "Fulcrum Brief", "url": S["url"],

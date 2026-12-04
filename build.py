@@ -117,7 +117,7 @@ org = {
     "contactPoint": {"@type": "ContactPoint", "contactType": "editorial and business inquiries", "email": S["contact"]["email"]},
     "correctionsPolicy": S["url"] + "/standards/#corrections", "verificationFactCheckingPolicy": S["url"] + "/standards/",
     "ethicsPolicy": S["url"] + "/standards/",
-    "employee": {"@type": "Person", "@id": S["url"] + "/#host", "name": S["host"]["name"], "jobTitle": "Host", "sameAs": S["host"]["sameAs"]},
+    "employee": {"@type": "Person", "@id": S["url"] + "/#host", "name": S["host"]["name"], "url": S["url"] + "/#about", "jobTitle": "Host", "sameAs": S["host"]["sameAs"]},
 }
 yt = "https://www.youtube.com/watch?v="
 
