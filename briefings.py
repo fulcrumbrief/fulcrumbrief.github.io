@@ -424,11 +424,16 @@ def standards_page(S):
     corr_html = ("<ul>" + "".join((f"<li><b>{e(x['date'])}</b> · " + (f"<a href=\"{e(x['url'])}\">{e(x['video'])}</a>" if x.get('url') else f"<b>{e(x['video'])}</b>") + f": {e(x['text'])}</li>") for x in corr) + "</ul>"
                  if corr else "<p>No corrections so far. If we get something wrong, it is logged here with the date and what changed.</p>")
     blocks = "".join(f'<div class="std"><h2>{e(b["h"])}</h2>' + "".join(f"<p>{e(p)}</p>" for p in b["p"]) + "</div>" for b in st["sections"])
+    tc = st.get("trailer_credits", [])  # trusted HTML from site.json (our own credit lines with licence links)
+    trailer_html = ('<div class="std" id="trailer-credits"><h2>Channel trailer: credits</h2>'
+                    '<p>Credits for the Fulcrum Brief channel trailer on YouTube.</p>'
+                    + "".join(f"<p><b>{e(k)}:</b> {v}</p>" for k, v in tc) + "</div>") if tc else ""
     body = f'''<article>
   <span class="kicker">Standards &amp; corrections</span>
   <h1>How we check what we publish</h1>
   <p class="lead">{e(st["intro"])}</p>
   {blocks}
+  {trailer_html}
   <div class="std" id="corrections"><h2>Corrections</h2>
     <p>{e(st["corrections_policy"])}</p>
     <p><a class="btn" href="mailto:{S["contact"]["email"]}?subject=Correction">Report an error</a></p>

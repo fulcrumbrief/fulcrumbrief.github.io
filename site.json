@@ -228,7 +228,7 @@
    "url": "https://www.pinterest.com/fulcrumbrief/china-taiwan/",
    "slug": "china-taiwan",
    "intro": "Beijing's pressure on Taiwan, the US Navy in the Pacific and the South China Sea: drills, blockade scenarios, and what a crisis would mean for chips and trade.",
-   "match": "china|chinese|taiwan|beijing|\\bpla\\b|south china sea|\\bxi\\b|pacific|philippin|japan|cambodia",
+   "match": "china|chinese|taiwan|beijing|korea|pyongyang|\\bpla\\b|south china sea|\\bxi\\b|pacific|philippin|japan|cambodia",
    "playlist": "PLSzOAN946vnQ",
    "playlist_title": "China–Taiwan & the Indo-Pacific Explained"
   },
@@ -337,6 +337,28 @@
     "url": "",
     "text": "Nine short \"Pivot Points\" map reels posted 23 Nov–2 Dec on Instagram, TikTok, Facebook and X, and the map image used as this website's link preview and as our Flipboard magazine cover (since 22 Nov), showed Crimea in the colour we use for Russia. One more Facebook reel (Odesa grain ships, 1 Dec) drew Crimea in a different shade from the rest of Ukraine. Crimea is Ukrainian territory under Russian occupation, and our maps show it, like all occupied Ukrainian land, as Ukraine. A bug in our map software caused it; we found it in our own review. The bug is fixed, the website image and Flipboard cover have been replaced, the reels are being removed and re-made with the correct map, and every map is now checked frame by frame before it is posted. No YouTube video or briefing page was affected."
    }
+  ],
+  "trailer_credits": [
+   [
+    "Music",
+    "\"Cinematic Battle Music (Star Wars Style)\" by humanoide9000 (<a href=\"https://freesound.org/s/685841/\" target=\"_blank\" rel=\"noopener\">freesound.org, sound 685841</a>), <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>."
+   ],
+   [
+    "Sound",
+    "\"Angry Boat - Epic Movie Horn\" by anderz000 (freesound.org), <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\" target=\"_blank\" rel=\"noopener\">CC0</a>. SZ Whooshes &amp; Risers pack (licensed)."
+   ],
+   [
+    "Footage",
+    "U.S. Department of Defense / <a href=\"https://www.dvidshub.net/\" target=\"_blank\" rel=\"noopener\">DVIDS</a> (U.S. Navy, U.S. Army, U.S. Marine Corps; public domain). NATO (Abrams/Bradley live fire in Poland; Leopard 2 brigade in Lithuania). State Border Guard Service of Ukraine (<a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>). Pixabay (Pixabay Content License)."
+   ],
+   [
+    "Maps",
+    "Natural Earth (public domain)."
+   ],
+   [
+    "Note",
+    "The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement."
+   ]
   ]
  },
  "goatcounter": "fulcrumbrief",
