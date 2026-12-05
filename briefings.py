@@ -98,6 +98,9 @@ PUBLIC = [
     (re.compile(r"SZ Whooshes & Risers pack,? \(?bought by the host,? no (?:attribution|credit) needed\)?\.?", re.I), "SZ Whooshes & Risers pack (licensed)."),
     (re.compile(r"`fulcrum-brief-outro\.mp4` uses", re.I), "The channel outro uses"),
     (re.compile(r",? so that credit stays in the description", re.I), ""),
+    # Host rule 5 Dec 2026: credits live only on the briefing page, never in YouTube descriptions.
+    (re.compile(r"\s*\(credited in the description\)", re.I), ""),
+    (re.compile(r"listed here and in the (?:video )?description", re.I), "listed here"),
     (re.compile(r"No intro sting \([^)]*\)\.\s*", re.I), ""),
     (re.compile(r"Built by the host in vidIQ.*$", re.I), "Fulcrum Brief (own design)"),
     (re.compile(r"^`?thumbnail\.png`?:? made by the host with vidIQ.*$", re.I), "Thumbnail: Fulcrum Brief (own design)."),
