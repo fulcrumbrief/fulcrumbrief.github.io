@@ -201,7 +201,7 @@ a{{color:inherit}}
 img{{max-width:100%}}
 .wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}
 .cond{{font-family:"Barlow Condensed",sans-serif}}
-nav{{position:sticky;top:0;z-index:10;background:rgba(11,22,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--slate)}}
+nav{{position:sticky;top:0;z-index:10;background:#0B1622;border-bottom:1px solid var(--slate)}}
 nav .wrap{{display:flex;align-items:center;gap:22px;height:64px}}
 nav .brand{{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}}
 nav .brand img{{width:30px;height:30px}}
@@ -232,7 +232,7 @@ nav .links a:hover{{color:var(--amber)}}
 .feature h2{{margin:4px 0 0;font:700 26px/1.15 "Barlow Condensed",sans-serif}}
 .thumb{{position:relative}}
 .thumb img{{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}}
-.play{{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(11,22,34,.75);border:2px solid var(--amber)}}
+.play{{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#0B1622;border:2px solid var(--amber)}}
 .play:after{{content:"";position:absolute;left:25px;top:19px;border-left:20px solid var(--amber);border-top:13px solid transparent;border-bottom:13px solid transparent}}
 .kicker{{display:block;color:var(--amber);font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}}
 .stats{{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--slate);background:var(--navy2)}}

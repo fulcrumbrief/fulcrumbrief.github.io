@@ -7,7 +7,7 @@
 body{margin:0;background:var(--navy);color:var(--white);font:400 17px/1.65 Barlow,system-ui,sans-serif}
 a{color:var(--amber)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:10;background:rgba(11,22,34,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--slate)}
+nav{position:sticky;top:0;z-index:10;background:#0B1622;border-bottom:1px solid var(--slate)}
 nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
 nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font:700 22px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 nav .brand img{width:30px;height:30px}
@@ -40,7 +40,7 @@ aside{position:sticky;top:84px;align-self:start;background:var(--navy2);border:1
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--slate);vertical-align:top}
 th{color:var(--steel);font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
-.qa{margin:28px 0;padding:20px 24px;border-left:3px solid var(--amber);background:rgba(242,169,0,.06)}.qa h3{margin:14px 0 4px;font-size:1.05rem}.qa p{margin:0}
+.qa{margin:28px 0;padding:20px 24px;border-left:3px solid var(--amber);background:#1A2120}.qa h3{margin:14px 0 4px;font-size:1.05rem}.qa p{margin:0}
 details summary{cursor:pointer;list-style:none}
 details summary h2{display:inline-block}
 details summary h2:after{content:" +";color:var(--amber)}
