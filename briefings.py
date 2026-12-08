@@ -297,7 +297,7 @@ def _shell(S, title, desc, path, body, ld, og_image):
 <body>
 <nav><div class="wrap">
   <a class="brand" href="/"><img src="/favicon.svg" alt="">Fulcrum <b>Brief</b></a>
-  <div class="links"><a href="/#briefings">Briefings</a><a href="/podcast/">Podcast</a><a href="/standards/">Standards</a><a href="/press/">Press</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+  <div class="links"><a href="/#briefings">Briefings</a><a href="/news/">News</a><a href="/podcast/">Podcast</a><a href="/#topics">Topics</a><a href="/#about">About</a></div>
   <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe<small>It's free</small></a>
 </div></nav>
 <main class="wrap page">
@@ -305,7 +305,7 @@ def _shell(S, title, desc, path, body, ld, og_image):
 </main>
 <footer><div class="wrap">
   <span>© 2026 Fulcrum Brief · The pivot points of global power</span>
-  <span><a href="/">Home</a> · <a href="/standards/">Standards &amp; corrections</a> · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
+  <span><a href="/">Home</a> · <a href="/standards/">Standards &amp; corrections</a> · <a href="/press/">Press</a> · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
 </div></footer>
 </body>
 </html>
@@ -528,10 +528,10 @@ a{color:var(--amber)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 nav{position:sticky;top:0;z-index:10;background:#0B1622;border-bottom:1px solid var(--slate)}
 nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
-nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font:700 22px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+nav .brand{flex-shrink:0;white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);font:700 22px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 nav .brand img{width:30px;height:30px}
 nav .brand b{color:var(--amber)}
-nav .links{display:flex;gap:20px;margin-left:auto}
+nav .links{display:flex;gap:26px;margin-left:auto}
 nav .links a{text-decoration:none;color:var(--steel);font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 nav .links a:hover{color:var(--amber)}
 .btn{display:inline-block;background:var(--amber);color:var(--navy);text-decoration:none;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:11px 24px;border-radius:999px;white-space:nowrap}
@@ -570,7 +570,7 @@ details[open] summary h2:after{content:" −"}
 footer{padding:40px 0 44px;color:var(--steel);font-size:14px;border-top:1px solid var(--slate);margin-top:50px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--steel)}
-@media (max-width:860px){nav .links{display:none} nav .btn{margin-left:auto} .cols{grid-template-columns:1fr} aside{position:static}}
+@media (max-width:980px){nav .links{display:none} nav .btn{margin-left:auto} .cols{grid-template-columns:1fr} aside{position:static}}
 .keep{border-top:3px solid #F2A900;margin:32px 0 8px;padding-top:6px}.keep p{margin:6px 0}
 .listen{background:var(--navy2);border:1px solid var(--slate);border-radius:14px;padding:16px 22px;margin:22px 0}
 .listen audio,.ep audio{width:100%;margin:10px 0 4px;display:block}
