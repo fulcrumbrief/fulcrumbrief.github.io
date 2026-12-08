@@ -294,6 +294,10 @@ h2.sec span{{color:var(--amber)}}
 .contact .btn{{display:inline-block;margin-top:8px;word-break:break-all}}
 footer span a{{white-space:nowrap}}
 .pills{{display:flex;flex-wrap:wrap;gap:12px}}
+.podband{{background:var(--navy2);border-top:1px solid var(--slate);border-bottom:1px solid var(--slate);padding:28px 0}}
+.podband .wrap{{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}}
+.podband h2{{margin:4px 0;font:700 34px "Barlow Condensed",sans-serif}}.podband h2 span{{color:var(--amber)}}.podband p{{margin:0;color:var(--steel)}}
+.podbtns{{display:flex;flex-wrap:wrap;gap:10px}}
 .pill{{text-decoration:none;border:1px solid var(--steel);border-radius:999px;padding:9px 18px;font:500 16px Barlow,sans-serif}}
 .pill:hover{{border-color:var(--amber);color:var(--amber)}}
 .subscribe{{text-align:center;margin:64px 0 0;padding:48px 20px;border-top:1px solid var(--slate);border-bottom:1px solid var(--slate);
@@ -315,7 +319,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="favicon.svg" alt="">Fulcrum <b>Brief</b></a>
-  <div class="links"><a href="#briefings">Briefings</a><a href="/news/">News</a><a href="#articles">Articles</a><a href="#shorts">Shorts</a><a href="#topics">Topics</a><a href="/standards/">Standards</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#briefings">Briefings</a><a href="/news/">News</a><a href="#articles">Articles</a><a href="#shorts">Shorts</a><a href="/podcast/">Podcast</a><a href="#topics">Topics</a><a href="/standards/">Standards</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe<small>It's free</small></a>
 </div></nav>
 
@@ -340,6 +344,14 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <div><b>{len(ARTS)}</b><span>Articles</span></div>
   <div><b>{len(NEWS)}+</b><span>News briefs</span></div>
 </div>
+
+<section class="podband"><div class="wrap">
+  <div><span class="kicker">The podcast</span><h2>No time to watch? <span>Listen.</span></h2>
+  <p>Every briefing as a ~11-minute audio edition, read by the host. Free.</p></div>
+  <div class="podbtns"><a class="btn" href="/podcast/" data-goatcounter-click="home-pod-all">Play the latest episode</a>
+  <a class="btn ghost" href="https://open.spotify.com/show/3FlHJCaYQfZxDOiTN8zBvw" target="_blank" rel="noopener" data-goatcounter-click="home-pod-spotify">Spotify</a>
+  <a class="btn ghost" href="https://podcasts.apple.com/us/podcast/fulcrum-brief/id6842406114" target="_blank" rel="noopener" data-goatcounter-click="home-pod-apple">Apple Podcasts</a></div>
+</div></section>
 
 <main class="wrap">
   <section id="briefings">

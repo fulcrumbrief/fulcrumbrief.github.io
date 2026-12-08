@@ -19,6 +19,7 @@ DELIV = "D:/Claude/Ready-to-Upload"
 CACHE = os.path.join(HERE, "briefings-cache.json")
 FAQ = os.path.join(HERE, "faq.json")  # quick answers per briefing slug (main system, 3 Dec 2026)
 e = html.escape
+EPS = {}
 SKIP_SECTIONS = ("footage", "photo", "music", "sound", "thumbnail")
 INTERNAL = re.compile(r"vidiq|claude|\bAI\b|host'?s|bought by", re.I)
 
@@ -296,7 +297,7 @@ def _shell(S, title, desc, path, body, ld, og_image):
 <body>
 <nav><div class="wrap">
   <a class="brand" href="/"><img src="/favicon.svg" alt="">Fulcrum <b>Brief</b></a>
-  <div class="links"><a href="/#briefings">Briefings</a><a href="/standards/">Standards</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+  <div class="links"><a href="/#briefings">Briefings</a><a href="/podcast/">Podcast</a><a href="/standards/">Standards</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
   <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe<small>It's free</small></a>
 </div></nav>
 <main class="wrap page">
@@ -339,6 +340,53 @@ def host_ld(S):
     h = S["host"]
     return {"@type": "Person", "@id": S["url"] + "/#host", "name": h["name"], "url": S["url"] + "/#about", "jobTitle": "Host",
             "worksFor": {"@id": S["url"] + "/#org"}, "sameAs": h.get("sameAs", [])}
+
+
+APPLE = "https://podcasts.apple.com/us/podcast/fulcrum-brief/id6842406114"
+SPOTIFY = "https://open.spotify.com/show/3FlHJCaYQfZxDOiTN8zBvw"
+
+
+def podcast_eps():
+    """slug -> episode (title, mp3, duration, pubDate) from podcast.xml (written by main's podcast.py)."""
+    try:
+        x = open(os.path.join(HERE, "podcast.xml"), encoding="utf-8").read()
+    except OSError:
+        return {}
+    eps = {}
+    for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+        link = re.search(r"<link>https?://[^<]*/briefing/([^/<]+)/</link>", it)
+        mp3 = re.search(r'<enclosure url="([^"]+)"', it)
+        if not (link and mp3):
+            continue
+        title = re.search(r"<title>(.*?)</title>", it, re.S)
+        dur = re.search(r"<itunes:duration>([\d:]+)</itunes:duration>", it)
+        pub = re.search(r"<pubDate>(.*?)</pubDate>", it)
+        secs_ = 0
+        if dur:
+            for part in dur.group(1).split(":"):
+                secs_ = secs_ * 60 + int(part)
+        eps[link.group(1)] = {"title": html.unescape(title.group(1)) if title else "", "mp3": mp3.group(1),
+                              "seconds": secs_, "pub": pub.group(1) if pub else ""}
+    return eps
+
+
+def listen_buttons(slug):
+    return (f'<a class="btn ghost" href="{SPOTIFY}" target="_blank" rel="noopener" data-goatcounter-click="pod-spotify-{slug}">Spotify</a>'
+            f'<a class="btn ghost" href="{APPLE}" target="_blank" rel="noopener" data-goatcounter-click="pod-apple-{slug}">Apple Podcasts</a>'
+            f'<a class="btn ghost" href="/podcast/" data-goatcounter-click="pod-all-{slug}">All episodes</a>')
+
+
+def listen_block(slug, ep):
+    """Audio edition block near the top of every briefing page (main/Muse 8 Dec 2026: podcast discovery)."""
+    if ep:
+        mins = max(1, round(ep["seconds"] / 60)) if ep["seconds"] else None
+        head = f"Listen: ~{mins} min audio edition" if mins else "Listen: the audio edition"
+        player = f'<audio controls preload="none" src="{e(ep["mp3"])}" data-goatcounter-click="pod-play-{slug}"></audio>'
+    else:
+        head, player = "Listen: the audio edition", '<p class="muted">The audio edition of this briefing is on the podcast feed.</p>'
+    return (f'<section class="listen" id="listen"><span class="kicker">{head}</span>{player}'
+            f'<div class="listen-btns">{listen_buttons(slug)}</div>'
+            '<p class="muted small">No time to watch? The same briefing, read by the host, on your commute.</p></section>')
 
 
 def briefing_page(S, v, c):
@@ -396,6 +444,7 @@ def briefing_page(S, v, c):
   <p class="byline">By <a href="/#about">{e(S["host"]["name"])}</a>{" · " + stamp if stamp else ""}</p>
   <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{e(title)}" loading="lazy" allowfullscreen
     allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe></div>
+  {listen_block(slug_of(v['code']), EPS.get(slug_of(v['code'])))}
   {quick}
   <div class="cols">
     <div>
@@ -501,6 +550,13 @@ footer{padding:40px 0 44px;color:var(--steel);font-size:14px;border-top:1px soli
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--steel)}
 @media (max-width:860px){nav .links{display:none} nav .btn{margin-left:auto} .cols{grid-template-columns:1fr} aside{position:static}}
+.listen{background:var(--navy2);border:1px solid var(--slate);border-radius:14px;padding:16px 22px;margin:22px 0}
+.listen audio,.ep audio{width:100%;margin:10px 0 4px;display:block}
+.listen-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.btn.ghost{background:var(--navy);color:var(--amber);border:2px solid var(--amber);padding:8px 20px;font-size:16px}
+.btn.ghost:hover{background:var(--amber);color:var(--navy)}
+.small{font-size:15px}
+.eps .ep{border-top:1px solid var(--slate);padding:14px 0}.eps .ep h3{margin:0 0 4px}.eps .ep h3 a{color:var(--white);text-decoration:none}.eps .ep h3 a:hover{color:var(--amber)}
 '''
 
 
@@ -525,8 +581,33 @@ def write_news_sitemap(S, news):
         'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
 
 
+
+def podcast_page(S, eps, pages):
+    titles = {slug_of(v["code"]): (c.get("title") or v["title"]) for v, c in pages}
+    order = sorted(eps.items(), key=lambda kv: __import__("email.utils").utils.parsedate_to_datetime(kv[1]["pub"]) if kv[1]["pub"] else 0, reverse=True)
+    items = "".join(
+        f'<div class="ep"><h3><a href="/briefing/{s_}/">{e(titles.get(s_) or ep["title"])}</a></h3>'
+        f'<span class="muted small">{round(ep["seconds"] / 60) if ep["seconds"] else "~11"} min</span>'
+        f'<audio controls preload="none" src="{e(ep["mp3"])}" data-goatcounter-click="pod-play-{s_}"></audio></div>'
+        for s_, ep in order)
+    body = f'''<article>
+  <span class="kicker">Podcast</span>
+  <h1>Fulcrum Brief, the audio edition</h1>
+  <p>Every briefing as a ~11-minute episode, read by {e(S["host"]["name"])}: the war, the clock, and what it means for your household. Free on Spotify and Apple Podcasts, or play any episode right here.</p>
+  <div class="listen-btns">{listen_buttons("podcast-page")}<a class="btn ghost" href="/podcast.xml">RSS feed</a></div>
+  <section class="eps">{items}</section>
+</article>'''
+    ld = {"@context": "https://schema.org", "@type": "PodcastSeries", "name": "Fulcrum Brief", "url": S["url"] + "/podcast/",
+          "webFeed": S["url"] + "/podcast.xml", "sameAs": [SPOTIFY, APPLE], "author": {"@id": S["url"] + "/#host"}}
+    return "/podcast/", shell(S, "Fulcrum Brief Podcast: the audio edition | Fulcrum Brief",
+                              "Every Fulcrum Brief briefing as a ~11-minute audio episode. Free on Spotify and Apple Podcasts.",
+                              "/podcast/", body, ld, S["url"] + "/img/podcast-cover.jpg")
+
+
 def build_all(S):
     pages = gather(S)
+    global EPS
+    EPS = podcast_eps()
     open(os.path.join(HERE, "page.css"), "w", encoding="utf-8").write(PAGE_CSS)
     written, links, news = [], {}, []
     for v, c in pages:
@@ -540,7 +621,10 @@ def build_all(S):
     path, page = standards_page(S)
     os.makedirs(os.path.join(HERE, "standards"), exist_ok=True)
     open(os.path.join(HERE, "standards", "index.html"), "w", encoding="utf-8").write(page)
-    urls = [("/", ""), ("/standards/", "")] + written
+    path, page = podcast_page(S, EPS, pages)
+    os.makedirs(os.path.join(HERE, "podcast"), exist_ok=True)
+    open(os.path.join(HERE, "podcast", "index.html"), "w", encoding="utf-8").write(page)
+    urls = [("/", ""), ("/standards/", ""), ("/podcast/", "")] + written
     sm = "\n".join(f"  <url><loc>{S['url']}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in urls)
     open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
