@@ -389,6 +389,26 @@ def listen_block(slug, ep):
             '<p class="muted small">No time to watch? The same briefing, read by the host, on your commute.</p></section>')
 
 
+
+def keep_watching(S, v):
+    """Next briefing (the one before it, else the newest) + its topic hubs, on every page (Muse site audit 8 Dec 2026)."""
+    vids = [x for x in S["videos"] if x.get("code")]
+    i = next((k for k, x in enumerate(vids) if x["id"] == v["id"]), 0)
+    nxt = vids[i + 1] if i + 1 < len(vids) else (vids[0] if vids[0]["id"] != v["id"] else None)
+    hubs = [t for t in S.get("topics", []) if t.get("slug") and t.get("match")
+            and re.search(t["match"], v["title"] + " " + v.get("blurb", ""), re.I)]
+    if not nxt and not hubs:
+        return ""
+    out = '<section class="keep"><h2>Keep watching</h2>'
+    if nxt:
+        out += (f'<p>Watch next: <a href="/briefing/{slug_of(nxt["code"])}/" data-goatcounter-click="next-{slug_of(v["code"])}">'
+                f'{e(nxt["title"])}</a></p>')
+    if hubs:
+        out += "<p>More on this war: " + " · ".join(
+            f'<a href="/topics/{t["slug"]}/">{e(t["name"])}</a>' for t in hubs) + "</p>"
+    return out + "</section>"
+
+
 def briefing_page(S, v, c):
     vid = v["id"]
     title = c.get("title") or v["title"]
@@ -458,6 +478,7 @@ def briefing_page(S, v, c):
       <a class="btn" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-goatcounter-click="yt-watch-{slug_of(v['code'])}">Watch on YouTube</a>
     </aside>
   </div>
+  {keep_watching(S, v)}
   <section id="sources"><h2>Sources &amp; resources</h2>
     <p class="muted">Every report, document, quote, photo, clip, map and piece of music used in this video, with its licence. Spotted an error? <a href="/standards/#corrections">Tell us</a> and we will correct it in public.</p>
     {c.get("sources", "")}</section>
@@ -550,6 +571,7 @@ footer{padding:40px 0 44px;color:var(--steel);font-size:14px;border-top:1px soli
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--steel)}
 @media (max-width:860px){nav .links{display:none} nav .btn{margin-left:auto} .cols{grid-template-columns:1fr} aside{position:static}}
+.keep{border-top:3px solid #F2A900;margin:32px 0 8px;padding-top:6px}.keep p{margin:6px 0}
 .listen{background:var(--navy2);border:1px solid var(--slate);border-radius:14px;padding:16px 22px;margin:22px 0}
 .listen audio,.ep audio{width:100%;margin:10px 0 4px;display:block}
 .listen-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
@@ -603,6 +625,36 @@ def podcast_page(S, eps, pages):
                               "Every Fulcrum Brief briefing as a ~11-minute audio episode. Free on Spotify and Apple Podcasts.",
                               "/podcast/", body, ld, S["url"] + "/img/podcast-cover.jpg")
 
+# Host privacy (CLAUDE.md: "based in Eastern Europe" / "on NATO's eastern flank" only; never the country or "Black Sea region").
+# Spoken lines in old transcripts are rewritten here so no page, feed or llms.txt ever shows them.
+PRIVATE = [
+    ("I'm asking from Bulgaria, on NATO's eastern edge.", "I'm asking from NATO's eastern flank."),
+    ("I live in Bulgaria, on NATO's Black Sea region on NATO's flank.", "I live on NATO's eastern flank."),
+    ("from the Black Sea region, where I live.", "from NATO's eastern flank, where I live."),
+]
+
+
+# Internal production notes that leaked from SOURCES.md / transcripts into public pages (Muse site audit 8 Dec 2026).
+CLEAN = [
+    (r'<p class="muted">[^<]*Bulgarian time</p>\s*', ''),
+    (r'\s*A new tracker was due on Mon 16 Nov; re-check it before publishing\.', ''),
+    (r'Labels follow the research file: ', 'Labels: '),
+    (r'\s*The full fact base, with labels \(VERIFIED / SINGLE-SOURCE\), is in \.', ''),
+    (r'This file lists every claim', 'This page lists every claim'),
+    (r'; not named on air, flagged in the metadata', '; not named on air'),
+    (r'Listen to the first sentence again\. again\.', 'Listen to the first sentence again.'),
+    (r'the research file', 'our research notes'),
+    (r'\(via research file\)', '(our research notes)'),
+]
+
+
+def private(t):
+    for a, b in PRIVATE:
+        t = t.replace(a, b).replace(a.replace("'", "&#x27;"), b.replace("'", "&#x27;"))
+    for a, b in CLEAN:
+        t = re.sub(a, b, t)
+    return t
+
 
 def build_all(S):
     pages = gather(S)
@@ -614,7 +666,7 @@ def build_all(S):
         path, page = briefing_page(S, v, c)
         out = os.path.join(HERE, path.strip("/").replace("/", os.sep))
         os.makedirs(out, exist_ok=True)
-        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
+        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(private(page))
         written.append((path, (c.get("published") or "")[:10]))
         news.append((path, c.get("published") or "", c.get("title") or ""))
         links[v["id"]] = path
@@ -630,6 +682,6 @@ def build_all(S):
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
     open(os.path.join(HERE, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {S['url']}/sitemap.xml\nSitemap: {S['url']}/news-sitemap.xml\n")
     write_news_sitemap(S, news)
-    open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(llms_txt(S, pages))
+    open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(private(llms_txt(S, pages)))
     print(f"briefings: {len(written)} briefing pages, standards page, sitemap ({len(urls)} urls)")
     return links

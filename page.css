@@ -52,6 +52,7 @@ footer{padding:40px 0 44px;color:var(--steel);font-size:14px;border-top:1px soli
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--steel)}
 @media (max-width:860px){nav .links{display:none} nav .btn{margin-left:auto} .cols{grid-template-columns:1fr} aside{position:static}}
+.keep{border-top:3px solid #F2A900;margin:32px 0 8px;padding-top:6px}.keep p{margin:6px 0}
 .listen{background:var(--navy2);border:1px solid var(--slate);border-radius:14px;padding:16px 22px;margin:22px 0}
 .listen audio,.ep audio{width:100%;margin:10px 0 4px;display:block}
 .listen-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}

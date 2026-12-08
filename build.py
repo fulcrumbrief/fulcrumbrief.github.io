@@ -21,6 +21,14 @@ from email.utils import parsedate_to_datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = json.load(open(os.path.join(HERE, "site.json"), encoding="utf-8"))
+# Live YouTube titles win (uplift retitles): briefings-cache.json holds the title the API returned last build.
+try:
+    _bc = json.load(open(os.path.join(HERE, "briefings-cache.json"), encoding="utf-8"))
+    for _v in S["videos"]:
+        if _bc.get(_v["id"], {}).get("title"):
+            _v["title"] = _bc[_v["id"]]["title"]
+except Exception as _ex:  # noqa: BLE001
+    print("title sync skipped:", _ex)
 e = html.escape
 
 
