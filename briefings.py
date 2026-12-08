@@ -324,7 +324,7 @@ def llms_txt(S, pages):
     out = ["# Fulcrum Brief", "", "> The pivot points of global power. War and conflict, and what they do to your money and your "
            "life: hour-by-hour scenarios built on published war games, official documents and named sources. Every claim is "
            "checked; full sources are listed on each briefing page.", "",
-           f"- Standards and corrections: {S['url']}/standards/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", "",
+           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", "",
            "## Briefings (one per video, with transcript, chapters and full sources)", ""]
     for v, c in pages:
         title = c.get("title") or v["title"]
@@ -405,7 +405,7 @@ def keep_watching(S, v):
                 f'{e(nxt["title"])}</a></p>')
     if hubs:
         out += "<p>More on this war: " + " · ".join(
-            f'<a href="/topics/{t["slug"]}/">{e(t["name"])}</a>' for t in hubs) + "</p>"
+            f'<a href="/topics/{t["slug"]}/" data-goatcounter-click="topic-{t["slug"]}-from-{slug_of(v["code"])}">{e(t["name"])}</a>' for t in hubs) + "</p>"
     return out + "</section>"
 
 
