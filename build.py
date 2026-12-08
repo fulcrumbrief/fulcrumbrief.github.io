@@ -140,6 +140,16 @@ video_cards = "\n".join(f'''      <a class="card" {vlink(v)}>
         <p>{e(v["blurb"])}</p>
       </a>''' for v in V[1:])
 
+# "Start here" (Muse audit 8 Dec 2026, host OK): one evergreen briefing for new visitors, #6 PREPARE, by code so retitles don't break it.
+START_CODE = "06_2026-11-23_war-preparedness"
+_st = next((v for v in V if v.get("code") == START_CODE), None)
+start_html = (f'''<section class="start"><div class="wrap">
+  <a class="startcard" {vlink(_st)} data-goatcounter-click="home-start-here">
+    <img src="thumbs/{_st["thumb"]}?v={ver("thumbs/" + _st["thumb"])}" alt="{e(_st["title"])}" width="320" height="180" loading="lazy">
+    <div><span class="kicker">New here? Start here</span><h2>{e(_st["title"])}</h2><p>{e(_st["blurb"])}</p></div>
+  </a>
+</div></section>''' if _st else "")
+
 article_cards = "\n".join(f'''      <a class="article" href="{e(a["link"])}" target="_blank" rel="noopener">
         <span class="kicker">Article · {e(a["date"])}</span>
         <h3>{e(a["title"])}</h3>
@@ -234,6 +244,7 @@ nav .links a:hover{{color:var(--amber)}}
 .hero h1 span{{color:var(--amber)}}
 .hero p.lead{{color:var(--steel);font-size:19px;max-width:520px;margin:0 0 26px}}
 .hero .ctas{{display:flex;gap:12px;flex-wrap:wrap}}
+.start{{padding:8px 0 4px}}.startcard{{display:flex;gap:20px;align-items:center;text-decoration:none;color:inherit;background:var(--slate);border-left:4px solid #F2A900;border-radius:12px;padding:14px}}.startcard img{{width:320px;max-width:42%;height:auto;border-radius:8px}}.startcard h2{{margin:4px 0;font:700 26px/1.15 "Barlow Condensed",sans-serif}}.startcard p{{margin:0;color:#9FB0C3}}@media(max-width:640px){{.startcard{{flex-direction:column;align-items:flex-start}}.startcard img{{max-width:100%;width:100%}}}}
 .feature{{display:block;text-decoration:none;background:var(--slate);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .2s}}
 .feature:hover{{transform:translateY(-4px)}}
 .feature .meta{{padding:16px 20px 20px}}
@@ -353,6 +364,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <div><b>{len(NEWS)}+</b><span>News briefs</span></div>
 </div>
 
+{start_html}
 <section class="podband"><div class="wrap">
   <div><span class="kicker">The podcast</span><h2>No time to watch? <span>Listen.</span></h2>
   <p>Every briefing as a ~11-minute audio edition, read by the host. Free.</p></div>
