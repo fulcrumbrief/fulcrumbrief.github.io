@@ -297,7 +297,7 @@ def _shell(S, title, desc, path, body, ld, og_image):
 <body>
 <nav><div class="wrap">
   <a class="brand" href="/"><img src="/favicon.svg" alt="">Fulcrum <b>Brief</b></a>
-  <div class="links"><a href="/#briefings">Briefings</a><a href="/news/">News</a><a href="/podcast/">Podcast</a><a href="/#topics">Topics</a><a href="/#about">About</a></div>
+  <div class="links"><a href="/briefings/">Briefings</a><a href="/news/">News</a><a href="/podcast/">Podcast</a><a href="/#topics">Topics</a><a href="/#about">About</a></div>
   <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe<small>It's free</small></a>
 </div></nav>
 <main class="wrap page">
@@ -324,7 +324,7 @@ def llms_txt(S, pages):
     out = ["# Fulcrum Brief", "", "> The pivot points of global power. War and conflict, and what they do to your money and your "
            "life: hour-by-hour scenarios built on published war games, official documents and named sources. Every claim is "
            "checked; full sources are listed on each briefing page.", "",
-           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", "",
+           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", f"- All briefings: {S['url']}/briefings/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", "",
            "## Briefings (one per video, with transcript, chapters and full sources)", ""]
     for v, c in pages:
         title = c.get("title") or v["title"]
@@ -365,8 +365,26 @@ def podcast_eps():
         if dur:
             for part in dur.group(1).split(":"):
                 secs_ = secs_ * 60 + int(part)
-        eps[link.group(1)] = {"title": html.unescape(title.group(1)) if title else "", "mp3": mp3.group(1),
-                              "seconds": secs_, "pub": pub.group(1) if pub else ""}
+        slug = link.group(1)
+        eps[slug] = {"title": html.unescape(title.group(1)) if title else "", "mp3": mp3.group(1),
+                     "seconds": secs_, "pub": pub.group(1) if pub else ""}
+        # On-site players need audio/mpeg: GitHub release assets come as application/octet-stream + nosniff,
+        # which Chrome refuses to play (Muse browser check 8 Dec 2026). Keep a copy under /audio/ (GitHub Pages
+        # serves audio/mpeg); the feed keeps the release URLs for Spotify/Apple.
+        local = os.path.join(HERE, "audio", slug + ".mp3")
+        if not os.path.exists(local):
+            try:
+                import urllib.request
+                os.makedirs(os.path.dirname(local), exist_ok=True)
+                with urllib.request.urlopen(mp3.group(1), timeout=120) as r:
+                    data = r.read()
+                if len(data) > 100_000 and (data[:3] == b"ID3" or data[:2] in (bytes([255, 251]), bytes([255, 243]))):
+                    open(local, "wb").write(data)
+                    print("audio: cached", slug, len(data) // 1024, "KB")
+            except Exception as ex:  # noqa: BLE001
+                print("audio: could not cache", slug, ex)
+        if os.path.exists(local):
+            eps[slug]["play"] = f"/audio/{slug}.mp3"
     return eps
 
 
@@ -381,7 +399,7 @@ def listen_block(slug, ep):
     if ep:
         mins = max(1, round(ep["seconds"] / 60)) if ep["seconds"] else None
         head = f"Listen: ~{mins} min audio edition" if mins else "Listen: the audio edition"
-        player = f'<audio controls preload="none" src="{e(ep["mp3"])}" data-goatcounter-click="pod-play-{slug}"></audio>'
+        player = f'<audio controls preload="none" src="{e(ep.get("play") or ep["mp3"])}" data-goatcounter-click="pod-play-{slug}"></audio>'
     else:
         head, player = "Listen: the audio edition", '<p class="muted">The audio edition of this briefing is on the podcast feed.</p>'
     return (f'<section class="listen" id="listen"><span class="kicker">{head}</span>{player}'
@@ -409,6 +427,23 @@ def keep_watching(S, v):
     return out + "</section>"
 
 
+
+def path_of(v):
+    return f"/briefing/{slug_of(v['code'])}/"
+
+
+def share_block(S, path, title, slug):
+    import urllib.parse as _u
+    url = S["url"] + path
+    q = _u.quote
+    links = [("WhatsApp", f"https://wa.me/?text={q(title + ' ' + url)}"),
+             ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={q(url)}"),
+             ("X", f"https://x.com/intent/post?text={q(title)}&url={q(url)}"),
+             ("Email", f"mailto:?subject={q(title)}&body={q(url)}")]
+    return ('<div class="share"><h2>Share</h2>' + "".join(
+        f'<a href="{e(h)}" target="_blank" rel="noopener" data-goatcounter-click="share-{n.lower()}-{slug}">{n}</a>' for n, h in links) + "</div>")
+
+
 def briefing_page(S, v, c):
     vid = v["id"]
     title = c.get("title") or v["title"]
@@ -416,6 +451,9 @@ def briefing_page(S, v, c):
     chapters = [tuple(x) for x in c.get("chapters", [])]
     # Drop the repeated "Every claim is checked..." sentence from summaries (host 1 Dec 2026: said too often; the standards page covers it).
     summary = [p for p in (re.sub(r"\s*Every claim is checked[^.]*\.", "", x, flags=re.I).strip() for x in c["summary"]) if p]
+    summary = [re.sub(r"\s*https?://\S+", "", re.sub(r"\s*(Watch next|More on this war|Full video|Sources for every claim):.*$", "", p_, flags=re.I)).strip()
+               for p_ in summary]
+    summary = [p_ for p_ in summary if p_] or [title]
     desc = summary[0][:300].rsplit(" ", 1)[0] + "…" if len(summary[0]) > 300 else summary[0]
     pub = (c.get("published") or "")[:10]
     thumb = f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg"
@@ -476,6 +514,8 @@ def briefing_page(S, v, c):
       <h2>Chapters</h2>
       <ol class="chap">{chap}</ol>
       <a class="btn" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" data-goatcounter-click="yt-watch-{slug_of(v['code'])}">Watch on YouTube</a>
+      <a class="btn ghost" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="yt-sub-{slug_of(v['code'])}">Subscribe on YouTube</a>
+      {share_block(S, path_of(v), title, slug_of(v['code']))}
     </aside>
   </div>
   {keep_watching(S, v)}
@@ -571,6 +611,8 @@ footer{padding:40px 0 44px;color:var(--steel);font-size:14px;border-top:1px soli
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a{color:var(--steel)}
 @media (max-width:980px){nav .links{display:none} nav .btn{margin-left:auto} .cols{grid-template-columns:1fr} aside{position:static}}
+.share{margin-top:18px}.share h2{font-size:18px;margin:0 0 8px}.share a{display:inline-block;margin:0 8px 8px 0;padding:6px 12px;border:1px solid #9FB0C3;border-radius:999px;color:#E8E6E1;text-decoration:none;font-size:14px}.share a:hover{border-color:#F2A900;color:#F2A900}aside .btn{display:block;text-align:center;margin-top:10px}
+.search{display:block;margin:18px 0}.search span{display:block;font-size:14px;color:#9FB0C3;margin-bottom:6px}.search input{width:100%;max-width:520px;padding:12px 14px;font-size:18px;background:#1E3148;color:#E8E6E1;border:1px solid #9FB0C3;border-radius:10px}.alist{list-style:none;padding:0}.alist li a{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #1E3148;text-decoration:none;color:inherit}.alist img{width:160px;height:90px;border-radius:6px;flex-shrink:0}.alist small{display:block;color:#9FB0C3}.alist b{display:block;font:700 22px/1.2 'Barlow Condensed',sans-serif;color:#E8E6E1}.alist em{display:block;font-style:normal;color:#9FB0C3;font-size:15px}.alist a:hover b{color:#F2A900}
 .keep{border-top:3px solid #F2A900;margin:32px 0 8px;padding-top:6px}.keep p{margin:6px 0}
 .listen{background:var(--navy2);border:1px solid var(--slate);border-radius:14px;padding:16px 22px;margin:22px 0}
 .listen audio,.ep audio{width:100%;margin:10px 0 4px;display:block}
@@ -610,13 +652,13 @@ def podcast_page(S, eps, pages):
     items = "".join(
         f'<div class="ep"><h3><a href="/briefing/{s_}/">{e(titles.get(s_) or ep["title"])}</a></h3>'
         f'<span class="muted small">{round(ep["seconds"] / 60) if ep["seconds"] else "~11"} min</span>'
-        f'<audio controls preload="none" src="{e(ep["mp3"])}" data-goatcounter-click="pod-play-{s_}"></audio></div>'
+        f'<audio controls preload="none" src="{e(ep.get("play") or ep["mp3"])}" data-goatcounter-click="pod-play-{s_}"></audio></div>'
         for s_, ep in order)
     body = f'''<article>
   <span class="kicker">Podcast</span>
   <h1>Fulcrum Brief, the audio edition</h1>
   <p>Every briefing as a ~11-minute episode, read by {e(S["host"]["name"])}: the war, the clock, and what it means for your household. Free on Spotify and Apple Podcasts, or play any episode right here.</p>
-  <div class="listen-btns">{listen_buttons("podcast-page")}<a class="btn ghost" href="/podcast.xml">RSS feed</a></div>
+  <div class="listen-btns">{listen_buttons("podcast-page").split('<a class="btn ghost" href="/podcast/"')[0]}<a class="btn ghost" href="/podcast.xml" data-goatcounter-click="pod-rss">RSS feed</a></div>
   <section class="eps">{items}</section>
 </article>'''
     ld = {"@context": "https://schema.org", "@type": "PodcastSeries", "name": "Fulcrum Brief", "url": S["url"] + "/podcast/",
@@ -707,6 +749,36 @@ def press_page(S, pages):
                             "/press/", body, ld, S["url"] + "/og-cover.png")
 
 
+
+def archive_page(S, pages):
+    """/briefings/ (Muse browser check 8 Dec 2026): every briefing in one list, newest first, with a search filter."""
+    rows = []
+    for v, c in pages:
+        title = c.get("title") or v["title"]
+        mins = (c.get("seconds") or 0) // 60
+        rows.append(f'''<li data-q="{e((title + " " + v.get("blurb", "")).lower())}"><a href="/briefing/{slug_of(v["code"])}/" data-goatcounter-click="archive-{slug_of(v["code"])}">
+      <img src="https://i.ytimg.com/vi/{v["id"]}/mqdefault.jpg" alt="{e(title)}" width="160" height="90" loading="lazy">
+      <span><small>{e(v.get("date", ""))}{f" · {mins} min" if mins else ""}</small><b>{e(title)}</b><em>{e(v.get("blurb", ""))}</em></span></a></li>''')
+    body = f'''<article class="archive">
+  <span class="kicker">Archive</span>
+  <h1>All briefings</h1>
+  <p class="muted">Every full Fulcrum Brief video with its sources, chapters, transcript and audio edition. Newest first.</p>
+  <label class="search"><span>Search the briefings</span><input type="search" id="q" placeholder="Try: Iran, Taiwan, power grid, oil" autocomplete="off"></label>
+  <ol class="alist" id="alist">{"".join(rows)}</ol>
+  <p class="muted" id="none" hidden>No briefing matches that yet.</p>
+</article>
+<script>
+(function(){{var q=document.getElementById("q"),li=[].slice.call(document.querySelectorAll("#alist li")),n=document.getElementById("none");
+q.addEventListener("input",function(){{var w=q.value.toLowerCase().trim().split(/\s+/),k=0;li.forEach(function(x){{var ok=w.every(function(t){{return x.dataset.q.indexOf(t)>-1}});x.hidden=!ok;if(ok)k++}});n.hidden=k>0;}});}})();
+</script>'''
+    items = [{"@type": "ListItem", "position": i + 1, "url": S["url"] + f"/briefing/{slug_of(v['code'])}/", "name": c.get("title") or v["title"]}
+             for i, (v, c) in enumerate(pages)]
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "All briefings · Fulcrum Brief", "url": S["url"] + "/briefings/",
+          "publisher": {"@id": S["url"] + "/#org"}, "mainEntity": {"@type": "ItemList", "itemListElement": items}}
+    return "/briefings/", shell(S, "All briefings | Fulcrum Brief", "Every Fulcrum Brief briefing in one list: war scenarios and explainers with sources, transcripts and audio.",
+                                "/briefings/", body, ld, S["url"] + "/og-cover.png")
+
+
 def build_all(S):
     pages = gather(S)
     global EPS
@@ -727,10 +799,13 @@ def build_all(S):
     path, page = podcast_page(S, EPS, pages)
     os.makedirs(os.path.join(HERE, "podcast"), exist_ok=True)
     open(os.path.join(HERE, "podcast", "index.html"), "w", encoding="utf-8").write(page)
+    path, page = archive_page(S, pages)
+    os.makedirs(os.path.join(HERE, "briefings"), exist_ok=True)
+    open(os.path.join(HERE, "briefings", "index.html"), "w", encoding="utf-8").write(page)
     path, page = press_page(S, pages)
     os.makedirs(os.path.join(HERE, "press"), exist_ok=True)
     open(os.path.join(HERE, "press", "index.html"), "w", encoding="utf-8").write(page)
-    urls = [("/", ""), ("/standards/", ""), ("/podcast/", ""), ("/press/", "")] + written
+    urls = [("/", ""), ("/standards/", ""), ("/podcast/", ""), ("/press/", ""), ("/briefings/", "")] + written
     sm = "\n".join(f"  <url><loc>{S['url']}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in urls)
     open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')

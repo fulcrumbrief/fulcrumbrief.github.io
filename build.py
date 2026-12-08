@@ -160,7 +160,7 @@ article_cards = "\n".join(f'''      <a class="article" href="{e(a["link"])}" tar
 news_cards = "\n".join(f"""      <a class="article" href="/news/#n-{e(n["id"])}">
         <span class="kicker">News · {e(n["date"])}</span>
         <h3 style="font-size:22px">{e(n["body"][0][:160] + ("…" if len(n["body"][0]) > 160 else ""))}</h3>
-        <span class="more">Read the brief →</span>
+        <span class="more">Read in the newsroom →</span>
       </a>""" for n in NEWS[:6]) or '<p class="muted">News is on its way.</p>'
 
 short_cards = "\n".join(f'''      <a class="short" href="https://www.youtube.com/shorts/{s["id"]}" target="_blank" rel="noopener">
@@ -244,6 +244,7 @@ nav .links a:hover{{color:var(--amber)}}
 .hero h1 span{{color:var(--amber)}}
 .hero p.lead{{color:var(--steel);font-size:19px;max-width:520px;margin:0 0 26px}}
 .hero .ctas{{display:flex;gap:12px;flex-wrap:wrap}}
+.trust{{text-align:center;margin:14px 0 0}}.trust a{{color:var(--steel);text-decoration:none;font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}}.trust a span{{color:var(--amber);margin-left:10px}}
 .start{{padding:8px 0 4px}}.startcard{{display:flex;gap:20px;align-items:center;text-decoration:none;color:inherit;background:var(--slate);border-left:4px solid #F2A900;border-radius:12px;padding:14px}}.startcard img{{width:320px;max-width:42%;height:auto;border-radius:8px}}.startcard h2{{margin:4px 0;font:700 26px/1.15 "Barlow Condensed",sans-serif}}.startcard p{{margin:0;color:#9FB0C3}}@media(max-width:640px){{.startcard{{flex-direction:column;align-items:flex-start}}.startcard img{{max-width:100%;width:100%}}}}
 .feature{{display:block;text-decoration:none;background:var(--slate);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);transition:transform .2s}}
 .feature:hover{{transform:translateY(-4px)}}
@@ -364,18 +365,20 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <div><b>{len(NEWS)}+</b><span>News briefs</span></div>
 </div>
 
+<p class="trust"><a href="/standards/" data-goatcounter-click="home-trust">Named sources · Labelled scenarios · Public corrections <span>How we work →</span></a></p>
 {start_html}
 <section class="podband"><div class="wrap">
   <div><span class="kicker">The podcast</span><h2>No time to watch? <span>Listen.</span></h2>
   <p>Every briefing as a ~11-minute audio edition, read by the host. Free.</p></div>
-  <div class="podbtns"><a class="btn" href="/podcast/" data-goatcounter-click="home-pod-all">Play the latest episode</a>
+  <div class="podbtns"><a class="btn" href="{BL.get(V[0]["id"], "/podcast/")}#listen" data-goatcounter-click="home-pod-latest">Play the latest episode</a>
+  <a class="btn ghost" href="/podcast/" data-goatcounter-click="home-pod-all">All episodes</a>
   <a class="btn ghost" href="https://open.spotify.com/show/3FlHJCaYQfZxDOiTN8zBvw" target="_blank" rel="noopener" data-goatcounter-click="home-pod-spotify">Spotify</a>
   <a class="btn ghost" href="https://podcasts.apple.com/us/podcast/fulcrum-brief/id6842406114" target="_blank" rel="noopener" data-goatcounter-click="home-pod-apple">Apple Podcasts</a></div>
 </div></section>
 
 <main class="wrap">
   <section id="briefings">
-    <div class="sechead"><h2 class="sec">More <span>briefings</span></h2><a href="https://www.youtube.com/@FulcrumBrief/videos" target="_blank" rel="noopener">All videos →</a></div>
+    <div class="sechead"><h2 class="sec">More <span>briefings</span></h2><a href="/briefings/" data-goatcounter-click="home-all-briefings">All briefings →</a></div>
     <div class="grid">
 {video_cards}
     </div>
