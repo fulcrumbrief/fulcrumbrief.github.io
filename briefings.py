@@ -63,6 +63,9 @@ def parse_description(text):
         if re.match(r"^(sources|footage|music|video and photos|intro music|fulcrum brief:|#|---|©)", low):
             flush(notes if mode == "notes" else summary)
             mode = "end"
+        if mode == "summary" and re.match(r"^0:00\s+\S", s):
+            flush(summary)  # chapters without a "Chapters" heading (descriptions from #11 on)
+            mode = "chapters"
         if mode == "summary":
             if s:
                 para.append(s)
@@ -281,7 +284,7 @@ def _shell(S, title, desc, path, body, ld, og_image):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="/page.css?v={CSSV}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Fulcrum Brief">
 <meta property="og:title" content="{e(title)}">
@@ -449,6 +452,13 @@ def briefing_page(S, v, c):
     title = c.get("title") or v["title"]
     secs_total = c.get("seconds") or 0
     chapters = [tuple(x) for x in c.get("chapters", [])]
+    if not chapters:  # cached pages parsed before the fix: pull "0:00 label 1:23 label" runs out of the summary
+        for para_ in list(c.get("summary", [])):
+            found = re.findall(r"(\d+:\d{2}(?::\d{2})?)\s+(.+?)(?=\s+\d+:\d{2}(?::\d{2})?\s|$)", para_)
+            if para_.strip().startswith("0:00") and len(found) >= 3:
+                chapters = [(secs(a), b.strip()) for a, b in found]
+                c = dict(c, summary=[x for x in c["summary"] if x is not para_])
+                break
     # Drop the repeated "Every claim is checked..." sentence from summaries (host 1 Dec 2026: said too often; the standards page covers it).
     summary = [p for p in (re.sub(r"\s*Every claim is checked[^.]*\.", "", x, flags=re.I).strip() for x in c["summary"]) if p]
     summary = [re.sub(r"\s*https?://\S+", "", re.sub(r"\s*(Watch next|More on this war|Full video|Sources for every claim):.*$", "", p_, flags=re.I)).strip()
@@ -814,3 +824,7 @@ def build_all(S):
     open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(private(llms_txt(S, pages)))
     print(f"briefings: {len(written)} briefing pages, standards page, sitemap ({len(urls)} urls)")
     return links
+
+
+import hashlib as _hl  # noqa: E402
+CSSV = _hl.md5(PAGE_CSS.encode("utf-8")).hexdigest()[:8]  # cache-buster for /page.css
