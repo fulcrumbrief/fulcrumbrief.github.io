@@ -327,7 +327,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="favicon.svg" alt="">Fulcrum <b>Brief</b></a>
-  <div class="links"><a href="#briefings">Briefings</a><a href="/news/">News</a><a href="#articles">Articles</a><a href="#shorts">Shorts</a><a href="/podcast/">Podcast</a><a href="#topics">Topics</a><a href="/standards/">Standards</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#briefings">Briefings</a><a href="/news/">News</a><a href="#articles">Articles</a><a href="#shorts">Shorts</a><a href="/podcast/">Podcast</a><a href="#topics">Topics</a><a href="/standards/">Standards</a><a href="/press/">Press</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe<small>It's free</small></a>
 </div></nav>
 
@@ -459,7 +459,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <footer><div class="wrap">
   <span>© 2026 Fulcrum Brief · The pivot points of global power · <a href="/standards/">Standards &amp; corrections</a></span>
-  <span>{" · ".join(f'<a href="{p["url"]}" target="_blank" rel="noopener">{e(p["name"])}</a>' for p in S["profiles"])} · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
+  <span>{" · ".join(f'<a href="{p["url"]}" target="_blank" rel="noopener">{e(p["name"])}</a>' for p in S["profiles"])} · <a href="/press/">Press</a> · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
 </div></footer>
 </body>
 </html>

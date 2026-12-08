@@ -297,7 +297,7 @@ def _shell(S, title, desc, path, body, ld, og_image):
 <body>
 <nav><div class="wrap">
   <a class="brand" href="/"><img src="/favicon.svg" alt="">Fulcrum <b>Brief</b></a>
-  <div class="links"><a href="/#briefings">Briefings</a><a href="/podcast/">Podcast</a><a href="/standards/">Standards</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
+  <div class="links"><a href="/#briefings">Briefings</a><a href="/podcast/">Podcast</a><a href="/standards/">Standards</a><a href="/press/">Press</a><a href="/#about">About</a><a href="/#contact">Contact</a></div>
   <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe<small>It's free</small></a>
 </div></nav>
 <main class="wrap page">
@@ -656,6 +656,57 @@ def private(t):
     return t
 
 
+
+def press_page(S, pages):
+    """/press/ (host OK 8 Dec 2026): who we are, approved bio + photo, how we work, logos, contact. Only material already public."""
+    n = len(pages)
+    mail = S["contact"]["email"]
+    facts = [("Format", "Hour-by-hour war scenarios and explainers, about 12 minutes, with maps and sourced numbers"),
+             ("Coverage", "Wars and conflicts worldwide, and what they mean for ordinary households in the US, UK, Canada, Australia and Europe"),
+             ("Started", "8 November 2026"),
+             ("Published", f"{n} full briefings so far, several new ones every week"),
+             ("Where", "YouTube, the podcast (Spotify, Apple Podcasts), fulcrumbrief.com and social media")]
+    rows = "".join(f"<tr><th>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in facts)
+    how = ["Every claim, quote and number is shown with its named source, on screen and on the video's briefing page.",
+           "Claims rest on two independent sources or a primary source; one-source claims are labelled as such.",
+           "Scenarios are labelled as scenarios: analysis, not predictions.",
+           "Quotes are shown word for word, in the language they were said in, with a faithful translation.",
+           "Mistakes are corrected in public, in a dated corrections log.",
+           "No casualties or graphic combat footage. No sponsors at the moment; any future sponsorship will be disclosed."]
+    dl = [("/press/fulcrum-brief-logo-for-dark-bg.png", "Logo for dark backgrounds (PNG)"),
+          ("/press/fulcrum-brief-logo-for-light-bg.png", "Logo for light backgrounds (PNG)"),
+          ("/press/fulcrum-brief-mark-for-dark-bg.svg", "Globe mark for dark backgrounds (SVG)"),
+          ("/press/fulcrum-brief-mark-for-light-bg.svg", "Globe mark for light backgrounds (SVG)"),
+          ("/img/host.webp", f"Photo of {S['host']['name']} (WebP)")]
+    body = f'''<article class="press">
+  <span class="kicker">Press</span>
+  <h1>Fulcrum Brief: press and partners</h1>
+  <p>{e(S["description"])}</p>
+  <div class="tbl"><table><tbody>{rows}</tbody></table></div>
+  <div class="cols">
+    <div>
+      <h2>The host</h2>
+      {"".join(f"<p>{e(x)}</p>" for x in S["host"]["bio"])}
+    </div>
+    <aside><img src="/img/host.webp" alt="{e(S['host']['name'])}" width="313" height="562" loading="lazy" style="max-width:100%;height:auto"></aside>
+  </div>
+  <h2>How we work</h2>
+  <ul>{"".join(f"<li>{e(x)}</li>" for x in how)}</ul>
+  <p>The full rules and the corrections log: <a href="/standards/">Standards &amp; corrections</a>.</p>
+  <h2>Logos and photo</h2>
+  <p>Free to use when writing about Fulcrum Brief. Please don't change the colours or crop the logo.</p>
+  <ul>{"".join(f'<li><a href="{u}" download data-goatcounter-click="press-dl">{e(t)}</a></li>' for u, t in dl)}</ul>
+  <h2>Contact</h2>
+  <p>Interviews, podcast guest spots, quotes and partnerships: <a href="mailto:{mail}" data-goatcounter-click="press-mail">{mail}</a>.</p>
+</article>'''
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "AboutPage", "name": "Fulcrum Brief: press and partners", "url": S["url"] + "/press/", "about": {"@id": S["url"] + "/#org"}},
+        {"@type": "NewsMediaOrganization", "@id": S["url"] + "/#org", "name": "Fulcrum Brief", "url": S["url"], "logo": S["url"] + "/logo.png",
+         "email": mail, "foundingDate": "2026-11-08", "sameAs": [x["url"] for x in S["profiles"]]}]}
+    return "/press/", shell(S, "Press and partners | Fulcrum Brief", "Who Fulcrum Brief is, how we work, the host, logos and press contact.",
+                            "/press/", body, ld, S["url"] + "/og-cover.png")
+
+
 def build_all(S):
     pages = gather(S)
     global EPS
@@ -676,7 +727,10 @@ def build_all(S):
     path, page = podcast_page(S, EPS, pages)
     os.makedirs(os.path.join(HERE, "podcast"), exist_ok=True)
     open(os.path.join(HERE, "podcast", "index.html"), "w", encoding="utf-8").write(page)
-    urls = [("/", ""), ("/standards/", ""), ("/podcast/", "")] + written
+    path, page = press_page(S, pages)
+    os.makedirs(os.path.join(HERE, "press"), exist_ok=True)
+    open(os.path.join(HERE, "press", "index.html"), "w", encoding="utf-8").write(page)
+    urls = [("/", ""), ("/standards/", ""), ("/podcast/", ""), ("/press/", "")] + written
     sm = "\n".join(f"  <url><loc>{S['url']}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in urls)
     open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
