@@ -44,13 +44,23 @@ def fetch(limit=80):
     os.makedirs(imgdir, exist_ok=True)
     try:
         url = (f"https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor={ACTOR}"
-               "&filter=posts_and_author_threads&limit=100")
+               "&filter=posts_with_replies&limit=100")
         feed = json.loads(subprocess.run(["curl", "-sf", url], capture_output=True, check=True, timeout=30).stdout)["feed"]
         roots, parts = {}, {}
+        seen = set()
         for f in feed:
+            if f["post"]["uri"] in seen:
+                continue
+            seen.add(f["post"]["uri"])
             if f.get("reason"):
                 continue
             p, rec = f["post"], f["post"]["record"]
+            # 9 Dec: the public author feed (posts_and_author_threads / posts_no_replies) silently dropped our
+            # 8 Dec BND root post and everything after it; posts_with_replies still lists the replies, whose
+            # f["reply"]["root"] carries the root. Take our own roots from there too.
+            rt = (f.get("reply") or {}).get("root") or {}
+            if rt.get("author", {}).get("handle") == ACTOR and rt.get("uri") and rt["uri"] not in roots                     and not (rt.get("record") or {}).get("reply"):
+                feed.append({"post": rt})
             if rec.get("reply"):
                 parts.setdefault(rec["reply"]["root"]["uri"], []).append((rec["createdAt"], rec.get("text", ""), rich(rec.get("text", ""), rec.get("facets"))))
                 continue
@@ -86,6 +96,11 @@ def fetch(limit=80):
             dt = datetime.datetime.fromisoformat(r["created"].replace("Z", "+00:00"))
             out.append(dict(id=r["id"], body=body, html=htmls, img=local, link=r["link"], iso=dt.isoformat(),
                             date=dt.strftime("%b %d, %Y")))
+        # posts_with_replies also lists our outreach replies, so 100 items reach back fewer days: keep older
+        # briefs from the cache instead of letting them drop off the page.
+        if os.path.exists(cache):
+            have = {x["id"] for x in out}
+            out += [x for x in json.load(open(cache, encoding="utf-8")) if x["id"] not in have]
         out.sort(key=lambda x: x["iso"], reverse=True)
         out = out[:limit]
         if out:
