@@ -5,9 +5,16 @@
   <link>https://fulcrumbrief.com/</link>
   <description>Wars and conflicts, mapped and sourced, scenario by scenario, and what they mean for your money and your life, in America, Britain, Canada, Australia and Europe. From the front lines to your bottom line.</description>
   <language>en-us</language>
-  <lastBuildDate>Fri, 11 Dec 2026 13:12:58 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 20:00:39 +0000</lastBuildDate>
   <atom:link href="https://fulcrumbrief.com/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://fulcrumbrief.com/logo.png</url><title>Fulcrum Brief</title><link>https://fulcrumbrief.com/</link></image>
+  <item>
+    <title>NATO Told You to Prepare. Here&#x27;s What Runs Out First</title>
+    <link>https://fulcrumbrief.com/briefing/n6-sequel-sirens/</link>
+    <guid isPermaLink="true">https://fulcrumbrief.com/briefing/n6-sequel-sirens/</guid>
+    <pubDate>Fri, 11 Dec 2026 20:00:39 +0000</pubDate>
+    <description>Hour by hour, with one family outside Dallas: what runs out first in the first 72 hours of a war, from card payments and fuel to water, shelves, power and medicine, built on real blackouts and shortages in Spain, Britain and Texas. A scenario, labelled as one.</description>
+  </item>
   <item>
     <title>Friday SitRep: Moscow says it will push for Zaporizhzhia city&#x27;s suburbs this month (Ukraine says it&#x27;s holding)…</title>
     <link>https://fulcrumbrief.com/news/#n-3n4fhtqzbbi2a</link>
@@ -407,15 +414,6 @@ Several Russian regions now cap retail fuel sales. (Reuters, CNBC)</description>
     <guid isPermaLink="false">fulcrumbrief-news-3n35oqtsrty2v</guid>
     <pubDate>Wed, 25 Nov 2026 17:30:07 +0000</pubDate>
     <description>Iran&#x27;s Revolutionary Guards claim tankers hit mines in the Strait of Hormuz while under US escort. Unverified: reports differ on two tankers or three, and CENTCOM hadn&#x27;t commented as of Tuesday.</description>
-  </item>
-  <item>
-    <title>Sweden mailed a crisis booklet to every household. Germany says up to 10 days of supplies, Britain 3, the EU 7…</title>
-    <link>https://fulcrumbrief.com/news/#n-3n35d36ftul2x</link>
-    <guid isPermaLink="false">fulcrumbrief-news-3n35d36ftul2x</guid>
-    <pubDate>Wed, 25 Nov 2026 14:01:08 +0000</pubDate>
-    <description>Sweden mailed a crisis booklet to every household. Germany says up to 10 days of supplies, Britain 3, the EU 72 hours.
-
-The long US plan is for military bases: 90 days on their own, per internal Pentagon documents reported by Fox News Digital.</description>
   </item>
 </channel>
 </rss>
