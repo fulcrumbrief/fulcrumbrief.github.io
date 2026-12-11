@@ -466,8 +466,8 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   </section>
 
   <div class="subscribe">
-    <h2>Find the pivot point first</h2>
-    <p>Several new full briefings every week.</p>
+    <h2>From the front lines to your bottom line</h2>
+    <p>New scenarios, hour by hour, every week.</p>
     <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube<small>It's free · new briefings every week</small></a>
   </div>
 </main>
