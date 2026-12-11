@@ -334,8 +334,7 @@ def llms_txt(S, pages):
         first = (c.get("summary") or [""])[0]
         out.append(f"- [{title}]({S['url']}/briefing/{slug_of(v['code'])}/): {first[:220].rsplit(' ', 1)[0]}...")
         out += [f"  - Q: {f['q']}" for f in faq_for(slug_of(v["code"]))]
-    out += ["", "## Topics", ""] + [f"- {S['url']}/topics/{t}/" for t in
-            ("ukraine-russia", "middle-east-iran", "china-taiwan", "war-and-your-money")] + [f"- News: {S['url']}/news/", ""]
+    out += ["", "## Topics", ""] + [f"- {t['name']}: {S['url']}/topics/{t['slug']}/" for t in S["topics"] if t.get("slug")] + [f"- News: {S['url']}/news/", ""]
     return chr(10).join(out)
 
 

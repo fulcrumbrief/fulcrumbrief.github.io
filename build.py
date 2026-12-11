@@ -168,7 +168,7 @@ short_cards = "\n".join(f'''      <a class="short" href="https://www.youtube.com
         <span>{e(s["title"])}</span>
       </a>''' for s in S["shorts"])
 
-topic_cards = "\n".join(f'''      <a class="topic" href="{TOPICS.get(t.get("slug"), t["url"])}">
+topic_cards = "\n".join(f'''      <a class="topic" href="{TOPICS.get(t.get("slug"), t["url"])}" data-goatcounter-click="home-topic-{t.get("slug", "x")}">
         <img src="img/{t["img"]}" alt="{e(t["name"])} map" loading="lazy" width="960" height="540">
         <div><h3>{e(t["name"])}</h3><p>{e(t["text"])}</p></div>
       </a>''' for t in S["topics"])

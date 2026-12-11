@@ -257,13 +257,13 @@
    "playlist_title": "China–Taiwan & the Indo-Pacific Explained"
   },
   {
-   "name": "War & your money",
+   "name": "War & your household",
    "img": "topic-oil.jpg",
-   "text": "How a war far away shows up in prices, markets and your savings.",
+   "text": "How a war far away reaches your kitchen table: food, heating, fuel, jobs, savings and more.",
    "url": "https://www.pinterest.com/fulcrumbrief/war-your-money/",
    "slug": "war-and-your-money",
-   "intro": "How wars far away show up at home: fuel, power bills, shipping, inflation, markets and defense budgets, explained with sourced numbers.",
-   "match": "\\boil\\b|\\bgas\\b|diesel|gasoline|price|inflation|market|stock|shipping|fertili|economy|\\bcost|bills?\\b|money|energy|barrel|fuel|ration"
+   "intro": "How wars far away reach an ordinary household: food, water, heating and power bills, fuel, prices, jobs, savings, travel, cyber attacks and the draft, with the war always leading and every number sourced. In America, Britain, Canada, Australia and Europe.",
+   "match": "\\boil\\b|\\bgas\\b|diesel|gasoline|price|inflation|market|stock|shipping|fertili|economy|\\bcost|bills?\\b|money|energy|barrel|fuel|ration|household|food|grocer|water|heating|electric|power grid|blackout|jobs?\\b|savings|travel|flight|cyber|draft|conscript|prepare|stockpile|supplies"
   }
  ],
  "numbers": [
