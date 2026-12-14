@@ -482,6 +482,32 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(page)
 print("built index.html:", len(V), "videos,", len(S["shorts"]), "shorts,", len(ARTS), "articles,", len(S["profiles"]), "profiles")
 
+# ---------- no "GitHub" anywhere a visitor can see it (host 14 Dec 2026: "useless and spam") ----------
+# Own 404 page (GitHub Pages shows its own branded one otherwise), and old github.io addresses in mirrored posts,
+# articles and feeds -> our domain. podcast.xml is left alone: its audio file addresses must not change.
+def no_github():
+    import briefings as _b
+    body = ('<h1>Page not found</h1>\n<p>That page has moved or never existed. Start here instead:</p>\n'
+            '<p><a href="/">Home</a> · <a href="/briefings/">All briefings</a> · <a href="/news/">News</a> · '
+            '<a href="/podcast/">Podcast</a></p>')
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"}
+    page = _b.shell(S, "Page not found | Fulcrum Brief", "That page has moved or never existed.", "/404.html", body, ld, S["url"] + "/og-image.png")
+    page = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex">', page)
+    open(os.path.join(HERE, "404.html"), "w", encoding="utf-8").write(page)
+    left = []
+    for root, dirs, files in os.walk(HERE):
+        dirs[:] = [x for x in dirs if x not in (".git", "__pycache__")]
+        for f in files:
+            if not f.endswith((".html", ".xml", ".txt")) or f == "podcast.xml": continue
+            p = os.path.join(root, f); t = open(p, encoding="utf-8", newline="").read()
+            n = re.sub(r"fulcrumbrief\.github(?:\.io|\.{2,}|…)", "fulcrumbrief.com", t)
+            if n != t: open(p, "w", encoding="utf-8", newline="").write(n)
+            if "github" in n.lower(): left.append(os.path.relpath(p, HERE))
+    print("no_github:", "clean" if not left else f"STILL THERE in {left}")
+
+
+no_github()
+
 if "--publish" in sys.argv:
     def git(*a):
         return subprocess.run(["git", "-C", HERE, *a], check=True)
