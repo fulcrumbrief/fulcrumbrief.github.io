@@ -496,6 +496,8 @@ def briefing_page(S, v, c):
                    f'<span>{st // 60}:{st % 60:02d}</span>{e(label)}</a></li>' for st, label in chapters)
     notes = "".join(f"<p>{e(p)}</p>" for p in c.get("notes", []))
     trans = transcript_html(c.get("cues", []), chapters, vid)
+    # Public correction (site.json, per video): shown above the transcript; the spoken words are kept as said.
+    corr_note = f'<p class="correction"><strong>{e(v["correction"])}</strong> <a href="/standards/#corrections">Corrections log</a></p>' if v.get("correction") else ""
     # Publication line like a news outlet (host 1 Dec 2026): US date and time in ET, machine-readable <time>.
     stamp = ""
     if c.get("published"):
@@ -531,7 +533,7 @@ def briefing_page(S, v, c):
   <section id="sources"><h2>Sources &amp; resources</h2>
     <p class="muted">Every report, document, quote, photo, clip, map and piece of music used in this video, with its licence. Spotted an error? <a href="/standards/#corrections">Tell us</a> and we will correct it in public.</p>
     {c.get("sources", "")}</section>
-  {f'<section id="transcript"><details><summary><h2>Full transcript</h2></summary>{trans}</details></section>' if trans else ""}
+  {corr_note}{f'<section id="transcript"><details><summary><h2>Full transcript</h2></summary>{trans}</details></section>' if trans else ""}
 </article>'''
     path = f"/briefing/{slug_of(v['code'])}/"
     return path, shell(S, f"{title} | Fulcrum Brief", desc, path, body, ld, thumb)

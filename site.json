@@ -15,7 +15,8 @@
    "date": "Dec 2026",
    "title": "The Day After Your Country Goes to War: What Actually Happens",
    "blurb": "Hour by hour, with one family in Columbus, Ohio: what actually changes the day after your country goes to war, from the internet going first and cash limits at the bank to border rules that split families, built on what Ukraine lived through in February 2022. A scenario, labelled as one.",
-   "code": "16_2026-12-21_day-after-war"
+   "code": "16_2026-12-21_day-after-war",
+   "correction": "Correction, 14 December 2026: at about 2:46 the video says tens of thousands of Viasat modems dropped off in Ukraine. That figure is not for Ukraine alone. Viasat says the attack hit several thousand customers in Ukraine and tens of thousands of other fixed broadband customers across Europe. A majority of the active modems in Ukraine did drop off, as the video says. The transcript below keeps the words as spoken."
   },
   {
    "id": "GLc9HSRn5Io",
@@ -371,6 +372,12 @@
   ],
   "corrections_policy": "If we get a fact wrong, we fix it in public. Write to us with the video, the timestamp and what is wrong. A confirmed error is corrected in the video description and on the briefing page, and logged below with the date and what changed. Corrections are never made silently.",
   "corrections": [
+    {
+      "date": "14 Dec 2026",
+      "video": "The Day After Your Country Goes to War: Viasat modems in Ukraine",
+      "url": "https://fulcrumbrief.com/briefing/day-after-war/",
+      "text": "Our 13 December video \"The Day After Your Country Goes to War: What Actually Happens\" says a majority of Viasat's active modems in Ukraine dropped off, \"tens of thousands of them\". Our release thread on X also put tens of thousands of modems in Ukraine. The majority is right. The tens of thousands is not a figure for Ukraine: Viasat counts several thousand customers hit in Ukraine and tens of thousands of other fixed broadband customers across Europe. The source list on the briefing page is corrected, and a note sits above its transcript."
+    },
    {
     "date": "12 Dec 2026",
     "video": "News brief of 11 Dec: Kyiv 2022 listed as an accident",
