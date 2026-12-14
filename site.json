@@ -10,6 +10,14 @@
  ],
  "videos": [
   {
+   "id": "ajEtHwbUrmw",
+   "thumb": "v17.jpg",
+   "date": "Dec 2026",
+   "title": "If NATO Blocks Russia’s Oil: The First 72 Hours",
+   "blurb": "Hour by hour, with one family outside Columbus, Ohio: what happens in the first 72 hours if NATO closes the Gulf of Finland to Russia's oil tankers, from Primorsk and Ust-Luga to Kaliningrad's ferry line and the price at your gas pump. A scenario, labelled as one.",
+   "code": "17_2026-12-11_russia-oil-ports-72h"
+  },
+  {
    "id": "oBfNVYVgNTI",
    "thumb": "v16.jpg",
    "date": "Dec 2026",
@@ -372,12 +380,12 @@
   ],
   "corrections_policy": "If we get a fact wrong, we fix it in public. Write to us with the video, the timestamp and what is wrong. A confirmed error is corrected in the video description and on the briefing page, and logged below with the date and what changed. Corrections are never made silently.",
   "corrections": [
-    {
-      "date": "14 Dec 2026",
-      "video": "The Day After Your Country Goes to War: Viasat modems in Ukraine",
-      "url": "https://fulcrumbrief.com/briefing/day-after-war/",
-      "text": "Our 13 December video \"The Day After Your Country Goes to War: What Actually Happens\" says a majority of Viasat's active modems in Ukraine dropped off, \"tens of thousands of them\". Our release thread on X also put tens of thousands of modems in Ukraine. The majority is right. The tens of thousands is not a figure for Ukraine: Viasat counts several thousand customers hit in Ukraine and tens of thousands of other fixed broadband customers across Europe. The source list on the briefing page is corrected, and a note sits above its transcript."
-    },
+   {
+    "date": "14 Dec 2026",
+    "video": "The Day After Your Country Goes to War: Viasat modems in Ukraine",
+    "url": "https://fulcrumbrief.com/briefing/day-after-war/",
+    "text": "Our 13 December video \"The Day After Your Country Goes to War: What Actually Happens\" says a majority of Viasat's active modems in Ukraine dropped off, \"tens of thousands of them\". Our release thread on X also put tens of thousands of modems in Ukraine. The majority is right. The tens of thousands is not a figure for Ukraine: Viasat counts several thousand customers hit in Ukraine and tens of thousands of other fixed broadband customers across Europe. The source list on the briefing page is corrected, and a note sits above its transcript."
+   },
    {
     "date": "12 Dec 2026",
     "video": "News brief of 11 Dec: Kyiv 2022 listed as an accident",
@@ -411,6 +419,20 @@
    [
     "Note",
     "The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement."
+   ]
+  ],
+  "trailer_credits_next": [
+   [
+    "3D models",
+    "\"1:1 Low poly US NAVY DDG-51 USS Arleigh Burke.\" by WTigerTw (<a href=\"https://sketchfab.com/3d-models/17be09c31c6047e4a5969b68c29eba03\" target=\"_blank\" rel=\"noopener\">Sketchfab</a>); \"T-90\" by alexxx_xarchenko (<a href=\"https://sketchfab.com/3d-models/9bb8af8876a6478aa92089eff058d4db\" target=\"_blank\" rel=\"noopener\">Sketchfab</a>); \"Desert SCUD Missile Launcher\" by JacobGroneman (<a href=\"https://sketchfab.com/3d-models/fe6d547e73694367ab47f663413dd5d1\" target=\"_blank\" rel=\"noopener\">Sketchfab</a>). All three <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>, modified (resized, merged, relit). Kitchen models and textures: <a href=\"https://polyhaven.com/\" target=\"_blank\" rel=\"noopener\">Poly Haven</a>, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\" target=\"_blank\" rel=\"noopener\">CC0</a>."
+   ],
+   [
+    "Music and sound",
+    "\"Dark Countdown Trailer\" by Luiza_D and \"Cinematic Trailer Braams\" by LDj_Audio (Envato Elements, licensed). Sound effects: Pixabay (Pixabay Content License)."
+   ],
+   [
+    "Footage",
+    "Fulcrum Brief."
    ]
   ]
  },
