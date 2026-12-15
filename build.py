@@ -369,7 +369,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 {start_html}
 <section class="podband"><div class="wrap">
   <div><span class="kicker">The podcast</span><h2>No time to watch? <span>Listen.</span></h2>
-  <p>Every briefing as a ~11-minute audio edition, read by the host. Free.</p></div>
+  <p>Every briefing as an audio edition, read by the host. Free.</p></div>
   <div class="podbtns"><a class="btn" href="{BL.get(V[0]["id"], "/podcast/")}#listen" data-goatcounter-click="home-pod-latest">Play the latest episode</a>
   <a class="btn ghost" href="/podcast/" data-goatcounter-click="home-pod-all">All episodes</a>
   <a class="btn ghost" href="https://open.spotify.com/show/3FlHJCaYQfZxDOiTN8zBvw" target="_blank" rel="noopener" data-goatcounter-click="home-pod-spotify">Spotify</a>

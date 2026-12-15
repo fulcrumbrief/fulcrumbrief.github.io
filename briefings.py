@@ -657,25 +657,29 @@ def write_news_sitemap(S, news):
 
 
 
+def _eplen(ep):
+    return f'<span class="muted small">{round(ep["seconds"] / 60)} min</span>' if ep.get("seconds") else ""
+
+
 def podcast_page(S, eps, pages):
     titles = {slug_of(v["code"]): (c.get("title") or v["title"]) for v, c in pages}
     order = sorted(eps.items(), key=lambda kv: __import__("email.utils").utils.parsedate_to_datetime(kv[1]["pub"]) if kv[1]["pub"] else 0, reverse=True)
     items = "".join(
         f'<div class="ep"><h3><a href="/briefing/{s_}/">{e(titles.get(s_) or ep["title"])}</a></h3>'
-        f'<span class="muted small">{round(ep["seconds"] / 60) if ep["seconds"] else "~11"} min</span>'
+        f'{_eplen(ep)}'
         f'<audio controls preload="none" src="{e(ep.get("play") or ep["mp3"])}" data-goatcounter-click="pod-play-{s_}"></audio></div>'
         for s_, ep in order)
     body = f'''<article>
   <span class="kicker">Podcast</span>
   <h1>Fulcrum Brief, the audio edition</h1>
-  <p>Every briefing as a ~11-minute episode, read by {e(S["host"]["name"])}: the war, the clock, and what it means for your household. Free on Spotify and Apple Podcasts, or play any episode right here.</p>
+  <p>Every briefing as an audio episode, read by {e(S["host"]["name"])}: the war, the clock, and what it means for your household. Free on Spotify and Apple Podcasts, or play any episode right here.</p>
   <div class="listen-btns">{listen_buttons("podcast-page").split('<a class="btn ghost" href="/podcast/"')[0]}<a class="btn ghost" href="/podcast.xml" data-goatcounter-click="pod-rss">RSS feed</a></div>
   <section class="eps">{items}</section>
 </article>'''
     ld = {"@context": "https://schema.org", "@type": "PodcastSeries", "name": "Fulcrum Brief", "url": S["url"] + "/podcast/",
           "webFeed": S["url"] + "/podcast.xml", "sameAs": [SPOTIFY, APPLE], "author": {"@id": S["url"] + "/#host"}}
     return "/podcast/", shell(S, "Fulcrum Brief Podcast: the audio edition | Fulcrum Brief",
-                              "Every Fulcrum Brief briefing as a ~11-minute audio episode. Free on Spotify and Apple Podcasts.",
+                              "Every Fulcrum Brief briefing as an audio episode, read by the host. Free on Spotify and Apple Podcasts.",
                               "/podcast/", body, ld, S["url"] + "/img/podcast-cover.jpg")
 
 # Host privacy (CLAUDE.md: "based in Eastern Europe" / "on NATO's eastern flank" only; never the country or "Black Sea region").
