@@ -187,7 +187,7 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fulcrum Brief | {e(S["tagline"])}</title>
-<meta name="description" content="{e(S["description"])}">
+<meta name="description" content="{e(briefings.meta_desc(S, "/", S["description"]))}">
 <meta name="p:domain_verify" content="{S["pinterest_verify"]}"/>
 {briefings.analytics_head(S)}
 <link rel="canonical" href="{S["url"]}/">
@@ -196,7 +196,7 @@ page = f'''<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fulcrum Brief">
 <meta property="og:title" content="Fulcrum Brief | {e(S["tagline"])}">
-<meta property="og:description" content="{e(S["description"])}">
+<meta property="og:description" content="{e(briefings.meta_desc(S, "/", S["description"]))}">
 <meta property="og:url" content="{S["url"]}/">
 <meta property="og:image" content="{S["url"]}/og-cover.png">
 <meta property="og:image:width" content="1200">

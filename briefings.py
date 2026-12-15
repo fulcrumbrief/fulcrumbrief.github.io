@@ -273,8 +273,17 @@ def shell(*a, **k):
     return _shell(*a, **k).replace("fulcrumbrief.github.io", "fulcrumbrief.com")
 
 
+def meta_desc(S, path, desc):
+    """Short meta/og description (Bing flag, main 14 Dec 2026): site.json "meta_desc" {path: text} wins; visible text and schema unchanged."""
+    d = (S.get("meta_desc") or {}).get(path) or desc
+    if len(html.unescape(d)) > 160:
+        print(f"WARN meta description {len(html.unescape(d))} chars > 160: {path}")
+    return d
+
+
 def _shell(S, title, desc, path, body, ld, og_image):
     url = f'{S["url"]}{path}'
+    desc = meta_desc(S, path, desc)
     return f'''<!doctype html>
 <html lang="en">
 <head>
