@@ -5,9 +5,18 @@
   <link>https://fulcrumbrief.com/news/</link>
   <description>Verified war and geopolitics news briefs, and what they mean for you.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 15 Dec 2026 12:35:04 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 15:15:04 +0000</lastBuildDate>
   <atom:link href="https://fulcrumbrief.com/news/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://fulcrumbrief.com/logo.png</url><title>Fulcrum Brief · News</title><link>https://fulcrumbrief.com/news/</link></image>
+  <item>
+    <title>A Qatari LNG tanker was hit by an unidentified projectile on its way out of Hormuz on Monday. Engine-room fire…</title>
+    <link>https://fulcrumbrief.com/news/#n-3n4pqjrjwjv24</link>
+    <guid isPermaLink="false">fulcrumbrief-news-3n4pqjrjwjv24</guid>
+    <pubDate>Tue, 15 Dec 2026 15:15:04 +0000</pubDate>
+    <description>A Qatari LNG tanker was hit by an unidentified projectile on its way out of Hormuz on Monday. Engine-room fire, crew safe, UKMTO says.
+
+About a fifth of the world&#x27;s LNG went through that strait in 2024. UK and European heating bills sit in that queue. Sources: UKMTO via Arab News, Nakilat and Bloomberg, 14-15 Dec; EIA on 2024 LNG flows. Nobody has said who fired.</description>
+  </item>
   <item>
     <title>Moscow has announced three 48-hour ceasefires in Ukraine over the holidays: 24-26 Dec, 31 Dec to 2 Jan, and 6-…</title>
     <link>https://fulcrumbrief.com/news/#n-3n4phlodhwg2w</link>
@@ -443,13 +452,6 @@ youtu.be/FpXvEcxnLj0</description>
     <description>No deal in Brussels. After almost 14 hours, EU leaders left without agreeing on a EUR 45bn (about $49bn) loan to fund Ukraine in 2027, or on the long-term budget.
 
 Hungary, Slovakia and Czechia say they won&#x27;t join a joint loan. Both files go to the December summit (AP, bne IntelliNews).</description>
-  </item>
-  <item>
-    <title>Two Rheinmetall Italia technicians died Thursday at a Kuwaiti air-defense site, hit by shrapnel from intercept…</title>
-    <link>https://fulcrumbrief.com/news/#n-3n3cn66jtmn2d</link>
-    <guid isPermaLink="false">fulcrumbrief-news-3n3cn66jtmn2d</guid>
-    <pubDate>Fri, 27 Nov 2026 16:45:05 +0000</pubDate>
-    <description>Two Rheinmetall Italia technicians died Thursday at a Kuwaiti air-defense site, hit by shrapnel from intercepted drones, Kuwait says. They were servicing Skyguard detection antennas. Kuwait blames Iran; Tehran denies it (Arab News, Arab Times).</description>
   </item>
 </channel>
 </rss>
