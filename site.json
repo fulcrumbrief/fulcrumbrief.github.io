@@ -397,6 +397,12 @@
   "corrections_policy": "If we get a fact wrong, we fix it in public. Write to us with the video, the timestamp and what is wrong. A confirmed error is corrected in the video description and on the briefing page, and logged below with the date and what changed. Corrections are never made silently.",
   "corrections": [
    {
+    "date": "19 Dec 2026",
+    "video": "Russia Has a Town on a NATO Island: retired satellite shown in an animation",
+    "url": "/briefing/arctic-svalbard-72h/",
+    "text": "From 0:11 to 0:16, a NASA animation of polar weather satellites includes a label for Suomi NPP. That satellite is retired: NOAA stopped delivering its data on 2 November 2026. We should have shown only the satellites still in service. Nothing said in the video changes. We posted the correction under the video."
+   },
+   {
     "date": "14 Dec 2026",
     "video": "The Day After Your Country Goes to War: Viasat modems in Ukraine",
     "url": "https://fulcrumbrief.com/briefing/day-after-war/",
