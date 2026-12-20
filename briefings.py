@@ -779,7 +779,7 @@ def newsletter_page(S):
           "publisher": {"@id": S["url"] + "/#org"}, "isPartOf": {"@id": S["url"] + "/#website"}}
     body = f"""<style>.nlpage{{max-width:640px;margin:20px auto 0;text-align:left}}.nlpage h1{{font:700 clamp(40px,6vw,60px)/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:8px 0 14px}}
 .nlpage ul{{color:#E8E6E1;font-size:18px;line-height:1.5;padding-left:20px;margin:0 0 6px}}.nlpage .nl{{max-width:none;border-left-color:#F2A900}}
-.nlpage .nl p{{font-size:16px}}.nlpage .yt{{margin-top:26px;color:#9FB0C3;font-size:15px}}.nlpage .yt .btn{{margin-top:8px}}</style>
+.nlpage .nl-k,.nlpage .nl p{{display:none}}.nlpage .nl{{padding-top:16px}}.nlpage .yt{{margin-top:26px;color:#9FB0C3;font-size:15px}}.nlpage .yt .btn{{margin-top:8px}}</style>
 <div class="nlpage">
 <span class="kicker">Fulcrum Brief · Newsletter</span>
 <h1>Free weekly briefing</h1>
