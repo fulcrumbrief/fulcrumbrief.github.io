@@ -63,7 +63,7 @@ def build(S, BL, NEWS):
     news = []
     for n in NEWS:
         first = n["body"][0]
-        news.append({"title": first[:110] + ("…" if len(first) > 110 else ""), "link": f'{S["url"]}/news/#n-{n["id"]}',
+        news.append({"title": first[:110] + ("…" if len(first) > 110 else ""), "link": f'{S["url"]}/news/{n["id"]}/',
                      "guid": f'fulcrumbrief-news-{n["id"]}', "permalink": False, "date": _dt(n.get("iso")),
                      "desc": " ".join(n["body"])})
     news.sort(key=lambda i: i["date"], reverse=True)

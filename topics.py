@@ -51,7 +51,7 @@ def build(S, BL, NEWS):
             f'<img src="/shorts/{s["id"]}.jpg" alt="{e(s["title"])}" loading="lazy" width="360" height="640">'
             f'<span>{e(s["title"])}</span></a>' for s in shorts)
         ncards = "".join(
-            f'<a href="/news/#n-{e(n["id"])}"><small>News · {e(n["date"])}</small>'
+            f'<a href="/news/{e(n["id"])}/"><small>News · {e(n["date"])}</small>'
             f'{e(n["body"][0][:220] + ("…" if len(n["body"][0]) > 220 else ""))}</a>' for n in news)
         body = f"""{CSS}
 <span class="kicker">Topic</span>

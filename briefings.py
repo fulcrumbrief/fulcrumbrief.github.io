@@ -266,11 +266,56 @@ def analytics_head(S):
         out.append(f'<script data-goatcounter="https://{e(S["goatcounter"])}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>')
     return chr(10).join(out)
 
+
+# ---------- free weekly newsletter (host 20 Dec 2026, via main) ----------
+# Secondary to YouTube everywhere: smaller, navy/slate, always after the YouTube buttons. Never in YouTube descriptions.
+NL_FORM = "6556d6aa-8776-4d7e-83aa-9deedbdab4ef"
+NL_LINE = "Every Saturday: the week's wars, war tech and spy stories, and what they mean for you. Sourced. Free."
+
+
+def newsletter_box(where, small=False):
+    """The beehiiv sign-up box. `where` names the page for GoatCounter (newsletter-signup-view-<where> / -click-<where>)."""
+    return (f'<div class="nl{" nl-s" if small else ""}" data-nl="{e(where)}">'
+            f'<span class="nl-k">Free weekly briefing</span><p>{e(NL_LINE)}</p>'
+            f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{NL_FORM}"></script></div>')
+
+
+# Once per page, right before </body>: GoatCounter events for the box (the form is an iframe, so a click is read as
+# the page losing focus to that iframe) + beehiiv's UTM attribution script.
+NL_TAIL = """<script>
+(function(){var bs=document.querySelectorAll('.nl[data-nl]');if(!bs.length)return;
+function gc(p){var n=0;(function go(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:p,title:p,event:true})}else if(n++<20){setTimeout(go,500)}})()}
+bs.forEach(function(b){var w=b.getAttribute('data-nl');if(!('IntersectionObserver' in window)){gc('newsletter-signup-view-'+w);return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){gc('newsletter-signup-view-'+w);io.disconnect()}})},{threshold:0.5});io.observe(b)});
+var done={};window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(!a||a.tagName!=='IFRAME')return;
+var b=a.closest('.nl[data-nl]');if(!b)return;var w=b.getAttribute('data-nl');if(!done[w]){done[w]=1;gc('newsletter-signup-click-'+w)}},0)});
+})();
+</script>
+<script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>"""
+
+NL_CSS = (".nl{background:#0F1D2C;border:1px solid #1E3148;border-left:4px solid #1E3148;border-radius:12px;padding:14px 18px 10px;max-width:520px;margin-top:22px}"
+          ".nl-k{display:block;color:#9FB0C3;font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase}"
+          ".nl p{margin:4px 0 6px;color:#9FB0C3;font-size:15px;line-height:1.4}"
+          ".nl iframe{max-width:100%}.nl-s{max-width:460px}.nl-s p{font-size:14px}"
+          ".endcta{margin-top:40px;padding-top:26px;border-top:1px solid #1E3148}.endcta .btns{display:flex;flex-wrap:wrap;gap:10px}")
+
+
+def end_cta(where, watch=None):
+    """End of a briefing or news page: the YouTube buttons first, the small newsletter box under them."""
+    w = (f'<a class="btn" href="{e(watch)}" target="_blank" rel="noopener" data-goatcounter-click="yt-watch-end-{e(where)}">Watch on YouTube</a>'
+         if watch else "")
+    return (f'<section class="endcta"><div class="btns">{w}<a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" '
+            f'target="_blank" rel="noopener" data-goatcounter-click="yt-sub-end-{e(where)}">Subscribe on YouTube<small>It\'s free</small></a></div>'
+            f'{newsletter_box(where, small=True)}</section>')
+
 # ---------- page shell ----------
 def shell(*a, **k):
     """Every page goes through here. Old links inside live YouTube descriptions still say fulcrumbrief.github.io
     (descriptions stay as they are, host rule); show the new domain on the site (moved 3 Dec 2026)."""
-    return _shell(*a, **k).replace("fulcrumbrief.github.io", "fulcrumbrief.com")
+    page = _shell(*a, **k).replace("fulcrumbrief.github.io", "fulcrumbrief.com")
+    if 'class="nl' in page and "attribution.js" not in page:
+        page = page.replace("</body>", NL_TAIL + "\n</body>", 1)
+    return page
 
 
 def meta_desc(S, path, desc):
@@ -336,7 +381,7 @@ def llms_txt(S, pages):
     out = ["# Fulcrum Brief", "", "> The pivot points of global power. War and conflict, and what they do to your money and your "
            "life: hour-by-hour scenarios built on published war games, official documents and named sources. Every claim is "
            "checked; full sources are listed on each briefing page.", "",
-           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", f"- All briefings: {S['url']}/briefings/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", "",
+           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", f"- All briefings: {S['url']}/briefings/", f"- Newsroom (every news brief has its own page, /news/<id>/): {S['url']}/news/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", f"- Free weekly newsletter (every Saturday, sign-up on the home page): {S['url']}/", "",
            "## Briefings (one per video, with transcript, chapters and full sources)", ""]
     for v, c in pages:
         title = c.get("title") or v["title"]
@@ -543,6 +588,7 @@ def briefing_page(S, v, c):
     <p class="muted">Every report, document, quote, photo, clip, map and piece of music used in this video, with its licence. Spotted an error? <a href="/standards/#corrections">Tell us</a> and we will correct it in public.</p>
     {c.get("sources", "")}</section>
   {corr_note}{f'<section id="transcript"><details><summary><h2>Full transcript</h2></summary>{trans}</details></section>' if trans else ""}
+  {end_cta(slug_of(v['code']), f'https://www.youtube.com/watch?v={vid}')}
 </article>'''
     path = f"/briefing/{slug_of(v['code'])}/"
     return path, shell(S, f"{title} | Fulcrum Brief", desc, path, body, ld, thumb)
@@ -642,6 +688,7 @@ footer a{color:var(--steel)}
 .small{font-size:15px}
 .eps .ep{border-top:1px solid var(--slate);padding:14px 0}.eps .ep h3{margin:0 0 4px}.eps .ep h3 a{color:var(--white);text-decoration:none}.eps .ep h3 a:hover{color:var(--amber)}
 '''
+PAGE_CSS += NL_CSS  # newsletter box + end-of-page CTA (20 Dec 2026)
 
 
 def write_news_sitemap(S, news):

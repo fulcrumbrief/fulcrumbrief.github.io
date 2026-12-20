@@ -157,7 +157,7 @@ article_cards = "\n".join(f'''      <a class="article" href="{e(a["link"])}" tar
         <span class="more">Read on Medium →</span>
       </a>''' for a in ARTS[:6]) or '<p class="muted">Articles are on their way.</p>'
 
-news_cards = "\n".join(f"""      <a class="article" href="/news/#n-{e(n["id"])}">
+news_cards = "\n".join(f"""      <a class="article" href="/news/{e(n["id"])}/">
         <span class="kicker">News · {e(n["date"])}</span>
         <h3 style="font-size:22px">{e(n["body"][0][:160] + ("…" if len(n["body"][0]) > 160 else ""))}</h3>
         <span class="more">Read in the newsroom →</span>
@@ -324,6 +324,8 @@ footer span a{{white-space:nowrap}}
   background:radial-gradient(700px 260px at 50% 0,rgba(242,169,0,.14),transparent 70%)}}
 .subscribe h2{{font:700 clamp(32px,4vw,46px) "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 8px}}
 .subscribe p{{color:var(--steel);margin:0 0 22px}}
+.hero-sub{{margin-top:14px;font-size:22px;padding:10px 34px}}
+{briefings.NL_CSS}
 footer{{padding:28px 0 44px;color:var(--steel);font-size:14px}}
 footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}}
 .muted{{color:var(--steel)}}
@@ -351,6 +353,8 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
       <a class="btn" href="{yt}{lead["id"]}" target="_blank" rel="noopener">Watch the latest</a>
       <a class="btn ghost" {vlink(lead)}>Sources &amp; transcript</a>
     </div>
+    <a class="btn sub hero-sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="home-hero-yt-sub">Subscribe on YouTube<small>It's free · 3 new briefings a week</small></a>
+    {briefings.newsletter_box("home")}
   </div>
   <a class="feature" href="{yt}{lead["id"]}" target="_blank" rel="noopener">
     <div class="thumb"><img src="thumbs/{lead["thumb"]}?v={ver("thumbs/" + lead["thumb"])}" alt="{e(lead["title"])}" width="640" height="360"><span class="play"></span></div>
@@ -476,6 +480,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <span>© 2026 Fulcrum Brief · The pivot points of global power · <a href="/standards/">Standards &amp; corrections</a></span>
   <span>{" · ".join(f'<a href="{p["url"]}" target="_blank" rel="noopener">{e(p["name"])}</a>' for p in S["profiles"])} · <a href="/press/">Press</a> · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
 </div></footer>
+{briefings.NL_TAIL}
 </body>
 </html>
 '''
