@@ -478,7 +478,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <footer><div class="wrap">
   <span>© 2026 Fulcrum Brief · The pivot points of global power · <a href="/standards/">Standards &amp; corrections</a></span>
-  <span>{" · ".join(f'<a href="{p["url"]}" target="_blank" rel="noopener">{e(p["name"])}</a>' for p in S["profiles"])} · <a href="/press/">Press</a> · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
+  <span>{" · ".join(f'<a href="{p["url"]}" target="_blank" rel="noopener">{e(p["name"])}</a>' for p in S["profiles"])} · <a href="/newsletter/">Newsletter</a> · <a href="/press/">Press</a> · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
 </div></footer>
 {briefings.NL_TAIL}
 </body>

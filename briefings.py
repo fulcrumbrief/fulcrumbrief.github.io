@@ -273,9 +273,10 @@ NL_FORM = "6556d6aa-8776-4d7e-83aa-9deedbdab4ef"
 NL_LINE = "Every Saturday: the week's wars, war tech and spy stories, and what they mean for you. Sourced. Free."
 
 
-def newsletter_box(where, small=False):
+def newsletter_box(where, small=False, view_ev="", click_ev=""):
     """The beehiiv sign-up box. `where` names the page for GoatCounter (newsletter-signup-view-<where> / -click-<where>)."""
-    return (f'<div class="nl{" nl-s" if small else ""}" data-nl="{e(where)}">'
+    ev = (f' data-nl-view="{e(view_ev)}"' if view_ev else "") + (f' data-nl-click="{e(click_ev)}"' if click_ev else "")
+    return (f'<div class="nl{" nl-s" if small else ""}" data-nl="{e(where)}"{ev}>'
             f'<span class="nl-k">Free weekly briefing</span><p>{e(NL_LINE)}</p>'
             f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{NL_FORM}"></script></div>')
 
@@ -285,10 +286,10 @@ def newsletter_box(where, small=False):
 NL_TAIL = """<script>
 (function(){var bs=document.querySelectorAll('.nl[data-nl]');if(!bs.length)return;
 function gc(p){var n=0;(function go(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:p,title:p,event:true})}else if(n++<20){setTimeout(go,500)}})()}
-bs.forEach(function(b){var w=b.getAttribute('data-nl');if(!('IntersectionObserver' in window)){gc('newsletter-signup-view-'+w);return}
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){gc('newsletter-signup-view-'+w);io.disconnect()}})},{threshold:0.5});io.observe(b)});
+bs.forEach(function(b){var v=b.getAttribute('data-nl-view')||'newsletter-signup-view-'+b.getAttribute('data-nl');if(!('IntersectionObserver' in window)){gc(v);return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){gc(v);io.disconnect()}})},{threshold:0.5});io.observe(b)});
 var done={};window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(!a||a.tagName!=='IFRAME')return;
-var b=a.closest('.nl[data-nl]');if(!b)return;var w=b.getAttribute('data-nl');if(!done[w]){done[w]=1;gc('newsletter-signup-click-'+w)}},0)});
+var b=a.closest('.nl[data-nl]');if(!b)return;var w=b.getAttribute('data-nl-click')||'newsletter-signup-click-'+b.getAttribute('data-nl');if(!done[w]){done[w]=1;gc(w)}},0)});
 })();
 </script>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>"""
@@ -362,7 +363,7 @@ def _shell(S, title, desc, path, body, ld, og_image):
 </main>
 <footer><div class="wrap">
   <span>© 2026 Fulcrum Brief · The pivot points of global power</span>
-  <span><a href="/">Home</a> · <a href="/standards/">Standards &amp; corrections</a> · <a href="/press/">Press</a> · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
+  <span><a href="/">Home</a> · <a href="/newsletter/">Newsletter</a> · <a href="/standards/">Standards &amp; corrections</a> · <a href="/press/">Press</a> · <a href="mailto:{S["contact"]["email"]}">Contact</a></span>
 </div></footer>
 </body>
 </html>
@@ -381,7 +382,7 @@ def llms_txt(S, pages):
     out = ["# Fulcrum Brief", "", "> The pivot points of global power. War and conflict, and what they do to your money and your "
            "life: hour-by-hour scenarios built on published war games, official documents and named sources. Every claim is "
            "checked; full sources are listed on each briefing page.", "",
-           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", f"- All briefings: {S['url']}/briefings/", f"- Newsroom (every news brief has its own page, /news/<id>/): {S['url']}/news/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", f"- Free weekly newsletter (every Saturday, sign-up on the home page): {S['url']}/", "",
+           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", f"- All briefings: {S['url']}/briefings/", f"- Newsroom (every news brief has its own page, /news/<id>/): {S['url']}/news/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", f"- Free weekly newsletter (every Saturday): {S['url']}/newsletter/", "",
            "## Briefings (one per video, with transcript, chapters and full sources)", ""]
     for v, c in pages:
         title = c.get("title") or v["title"]
@@ -770,6 +771,33 @@ def private(t):
 
 
 
+def newsletter_page(S):
+    """/newsletter/: the address every video description and spoken line points to (host OK 20 Dec 2026, via main)."""
+    url = S["url"] + "/newsletter/"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Free weekly briefing | Fulcrum Brief", "url": url,
+          "description": "A free email every Saturday: the week's wars, war tech and spy stories, and what they mean for you.",
+          "publisher": {"@id": S["url"] + "/#org"}, "isPartOf": {"@id": S["url"] + "/#website"}}
+    body = f"""<style>.nlpage{{max-width:640px;margin:20px auto 0;text-align:left}}.nlpage h1{{font:700 clamp(40px,6vw,60px)/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:8px 0 14px}}
+.nlpage ul{{color:#E8E6E1;font-size:18px;line-height:1.5;padding-left:20px;margin:0 0 6px}}.nlpage .nl{{max-width:none;border-left-color:#F2A900}}
+.nlpage .nl p{{font-size:16px}}.nlpage .yt{{margin-top:26px;color:#9FB0C3;font-size:15px}}.nlpage .yt .btn{{margin-top:8px}}</style>
+<div class="nlpage">
+<span class="kicker">Fulcrum Brief · Newsletter</span>
+<h1>Free weekly briefing</h1>
+<ul>
+<li>Every Saturday: the week's wars, war tech and spy stories, in one short email.</li>
+<li>What they mean for you: your bills, your savings, your safety.</li>
+<li>Every claim sourced. Free, and you can unsubscribe any time.</li>
+</ul>
+{newsletter_box("newsletter-page", view_ev="newsletter-page-signup-view", click_ev="newsletter-page-signup-click")}
+<p class="yt">Rather watch? New full briefings every Mon, Wed and Fri at 3 PM ET.<br>
+<a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="yt-sub-newsletter-page">Subscribe on YouTube<small>It's free</small></a></p>
+<p class="muted" style="margin-top:22px"><a href="/briefings/">All briefings</a> · <a href="/news/">Newsroom</a> · <a href="/podcast/">Podcast</a> · <a href="/standards/">How we check our facts</a></p>
+</div>"""
+    return "/newsletter/", shell(S, "Free weekly briefing | Fulcrum Brief",
+                                 "Free every Saturday: the week's wars, war tech and spy stories, and what they mean for you. Sourced.",
+                                 "/newsletter/", body, ld, S["url"] + "/og-image.png")
+
+
 def press_page(S, pages):
     """/press/ (host OK 8 Dec 2026): who we are, approved bio + photo, how we work, logos, contact. Only material already public."""
     n = len(pages)
@@ -876,7 +904,10 @@ def build_all(S):
     path, page = press_page(S, pages)
     os.makedirs(os.path.join(HERE, "press"), exist_ok=True)
     open(os.path.join(HERE, "press", "index.html"), "w", encoding="utf-8").write(page)
-    urls = [("/", ""), ("/standards/", ""), ("/podcast/", ""), ("/press/", ""), ("/briefings/", "")] + written
+    path, page = newsletter_page(S)
+    os.makedirs(os.path.join(HERE, "newsletter"), exist_ok=True)
+    open(os.path.join(HERE, "newsletter", "index.html"), "w", encoding="utf-8").write(page)
+    urls = [("/", ""), ("/newsletter/", ""), ("/standards/", ""), ("/podcast/", ""), ("/press/", ""), ("/briefings/", "")] + written
     sm = "\n".join(f"  <url><loc>{S['url']}{p}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for p, d in urls)
     open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')

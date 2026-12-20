@@ -55,15 +55,15 @@ Sources: <a href="https://fulcrumbrief.com/briefing/war-preparedness/#sources" t
 </main>
 <footer><div class="wrap">
   <span>© 2026 Fulcrum Brief · The pivot points of global power</span>
-  <span><a href="/">Home</a> · <a href="/standards/">Standards &amp; corrections</a> · <a href="/press/">Press</a> · <a href="mailto:contact@fulcrumbrief.com">Contact</a></span>
+  <span><a href="/">Home</a> · <a href="/newsletter/">Newsletter</a> · <a href="/standards/">Standards &amp; corrections</a> · <a href="/press/">Press</a> · <a href="mailto:contact@fulcrumbrief.com">Contact</a></span>
 </div></footer>
 <script>
 (function(){var bs=document.querySelectorAll('.nl[data-nl]');if(!bs.length)return;
 function gc(p){var n=0;(function go(){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:p,title:p,event:true})}else if(n++<20){setTimeout(go,500)}})()}
-bs.forEach(function(b){var w=b.getAttribute('data-nl');if(!('IntersectionObserver' in window)){gc('newsletter-signup-view-'+w);return}
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){gc('newsletter-signup-view-'+w);io.disconnect()}})},{threshold:0.5});io.observe(b)});
+bs.forEach(function(b){var v=b.getAttribute('data-nl-view')||'newsletter-signup-view-'+b.getAttribute('data-nl');if(!('IntersectionObserver' in window)){gc(v);return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){gc(v);io.disconnect()}})},{threshold:0.5});io.observe(b)});
 var done={};window.addEventListener('blur',function(){setTimeout(function(){var a=document.activeElement;if(!a||a.tagName!=='IFRAME')return;
-var b=a.closest('.nl[data-nl]');if(!b)return;var w=b.getAttribute('data-nl');if(!done[w]){done[w]=1;gc('newsletter-signup-click-'+w)}},0)});
+var b=a.closest('.nl[data-nl]');if(!b)return;var w=b.getAttribute('data-nl-click')||'newsletter-signup-click-'+b.getAttribute('data-nl');if(!done[w]){done[w]=1;gc(w)}},0)});
 })();
 </script>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>

@@ -8,7 +8,7 @@
 - All briefings: https://fulcrumbrief.com/briefings/
 - Newsroom (every news brief has its own page, /news/<id>/): https://fulcrumbrief.com/news/
 - YouTube channel: https://www.youtube.com/@FulcrumBrief
-- Free weekly newsletter (every Saturday, sign-up on the home page): https://fulcrumbrief.com/
+- Free weekly newsletter (every Saturday): https://fulcrumbrief.com/newsletter/
 
 ## Briefings (one per video, with transcript, chapters and full sources)
 
