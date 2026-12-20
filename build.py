@@ -324,7 +324,6 @@ footer span a{{white-space:nowrap}}
   background:radial-gradient(700px 260px at 50% 0,rgba(242,169,0,.14),transparent 70%)}}
 .subscribe h2{{font:700 clamp(32px,4vw,46px) "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 8px}}
 .subscribe p{{color:var(--steel);margin:0 0 22px}}
-.hero-sub{{margin-top:14px;font-size:22px;padding:10px 34px}}
 {briefings.NL_CSS}
 footer{{padding:28px 0 44px;color:var(--steel);font-size:14px}}
 footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}}
@@ -353,7 +352,6 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
       <a class="btn" href="{yt}{lead["id"]}" target="_blank" rel="noopener">Watch the latest</a>
       <a class="btn ghost" {vlink(lead)}>Sources &amp; transcript</a>
     </div>
-    <a class="btn sub hero-sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="home-hero-yt-sub">Subscribe on YouTube<small>It's free · 3 new briefings a week</small></a>
     {briefings.newsletter_box("home")}
   </div>
   <a class="feature" href="{yt}{lead["id"]}" target="_blank" rel="noopener">
