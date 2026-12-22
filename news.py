@@ -166,8 +166,24 @@ def entry_page(S, n):
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
 
 
+def untonight(items):
+    """Muse sync 22 Dec: a mirrored post that said "Tonight 3 PM ET" reads stale the day after. From the next day (US
+    Eastern), say the date instead: "Dec 21, 3 PM ET". The Bluesky original stays as it is."""
+    import datetime as _d
+    et = _d.timezone(_d.timedelta(hours=-5))
+    today = _d.datetime.now(et).date()
+    for n in items:
+        day = _d.datetime.fromisoformat(n["iso"]).astimezone(et)
+        if day.date() >= today:
+            continue
+        lab = day.strftime("%b ") + str(day.day)
+        for k in ("body", "html"):
+            n[k] = [re.sub(r"\b[Tt]onight(,| at)? (\d{1,2}(?::\d\d)? ?[AP]M ET)", lambda m: f"{lab}, {m.group(2)}", x) for x in n.get(k, [])]
+    return items
+
+
 def build(S):
-    items = fetch()
+    items = untonight(fetch())
     links = " · ".join(f'<a href="{p["url"]}" target="_blank" rel="noopener">{e(p["name"])}</a>' for p in S["profiles"])
     body = f"""{CSS}
 <span class="kicker">Newsroom</span>

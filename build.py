@@ -492,10 +492,17 @@ def no_github():
     import briefings as _b
     body = ('<h1>Page not found</h1>\n<p>That page has moved or never existed. Start here instead:</p>\n'
             '<p><a href="/">Home</a> · <a href="/briefings/">All briefings</a> · <a href="/news/">News</a> · '
-            '<a href="/podcast/">Podcast</a></p>')
+            '<a href="/podcast/">Podcast</a></p>\n'
+            f'<p><a class="btn" href="{BL.get(V[0]["id"], "/briefings/")}" data-goatcounter-click="404-watch-latest">Watch the latest briefing →</a></p>\n'
+            + _b.newsletter_box("404", small=True))
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Page not found"}
     page = _b.shell(S, "Page not found | Fulcrum Brief", "That page has moved or never existed.", "/404.html", body, ld, S["url"] + "/og-image.png")
     page = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex">', page)
+    # Muse sync 22 Dec: the canonical tag made GoatCounter log every miss as "/404.html", so the wrong address was lost.
+    # Count it as "404/<the missed path>" instead; set before count.js loads.
+    page = page.replace('<script data-goatcounter=',
+                        "<script>window.goatcounter={path:function(){return '404'+location.pathname}};</script>\n<script data-goatcounter=", 1)
+    assert "'404'+location.pathname" in page, "404 GoatCounter path override missing"
     open(os.path.join(HERE, "404.html"), "w", encoding="utf-8").write(page)
     left = []
     for root, dirs, files in os.walk(HERE):
