@@ -273,11 +273,17 @@ NL_FORM = "6556d6aa-8776-4d7e-83aa-9deedbdab4ef"
 NL_LINE = "Every Saturday: the week's wars, war tech and spy stories, and what they mean for you. Sourced. Free."
 
 
+# Checklist offer (manager check 23 Dec 2026). Stays False until MAIN confirms the PDF link is in the welcome email;
+# then set True, build --publish, indexnow. Plain text in the same style as NL_LINE: never louder than the YouTube button.
+CHECKLIST_OFFER_ON = False
+CHECKLIST_OFFER = "Get the free 72-hour household checklist"
+
+
 def newsletter_box(where, small=False, view_ev="", click_ev=""):
     """The beehiiv sign-up box. `where` names the page for GoatCounter (newsletter-signup-view-<where> / -click-<where>)."""
     ev = (f' data-nl-view="{e(view_ev)}"' if view_ev else "") + (f' data-nl-click="{e(click_ev)}"' if click_ev else "")
     return (f'<div class="nl{" nl-s" if small else ""}" data-nl="{e(where)}"{ev}>'
-            f'<span class="nl-k">Free weekly briefing</span><p>{e(NL_LINE)}</p>'
+            f'<span class="nl-k">Free weekly briefing</span><p>{e(CHECKLIST_OFFER) + ". " if CHECKLIST_OFFER_ON else ""}{e(NL_LINE)}</p>'
             f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{NL_FORM}"></script></div>')
 
 
