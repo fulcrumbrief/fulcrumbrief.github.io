@@ -273,9 +273,9 @@ NL_FORM = "6556d6aa-8776-4d7e-83aa-9deedbdab4ef"
 NL_LINE = "Every Saturday: the week's wars, war tech and spy stories, and what they mean for you. Sourced. Free."
 
 
-# Checklist offer (manager check 23 Dec 2026). Stays False until MAIN confirms the PDF link is in the welcome email;
-# then set True, build --publish, indexnow. Plain text in the same style as NL_LINE: never louder than the YouTube button.
-CHECKLIST_OFFER_ON = False
+# Checklist offer (manager check 23 Dec 2026). ON since 23 Dec: main confirmed the PDF link is in the live welcome email.
+# Set False if that email or the PDF ever goes down. Plain text in the same style as NL_LINE: never louder than the YouTube button.
+CHECKLIST_OFFER_ON = True
 CHECKLIST_OFFER = "Get the free 72-hour household checklist"
 
 
@@ -283,7 +283,7 @@ def newsletter_box(where, small=False, view_ev="", click_ev=""):
     """The beehiiv sign-up box. `where` names the page for GoatCounter (newsletter-signup-view-<where> / -click-<where>)."""
     ev = (f' data-nl-view="{e(view_ev)}"' if view_ev else "") + (f' data-nl-click="{e(click_ev)}"' if click_ev else "")
     return (f'<div class="nl{" nl-s" if small else ""}" data-nl="{e(where)}"{ev}>'
-            f'<span class="nl-k">Free weekly briefing</span><p>{e(CHECKLIST_OFFER) + ". " if CHECKLIST_OFFER_ON else ""}{e(NL_LINE)}</p>'
+            f'<span class="nl-k">Free weekly briefing</span><p>{f"<b>{e(CHECKLIST_OFFER)}.</b> " if CHECKLIST_OFFER_ON else ""}{e(NL_LINE)}</p>'
             f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{NL_FORM}"></script></div>')
 
 
@@ -303,7 +303,7 @@ var b=a.closest('.nl[data-nl]');if(!b)return;var w=b.getAttribute('data-nl-click
 NL_CSS = (".nl{background:#0F1D2C;border:1px solid #1E3148;border-left:4px solid #1E3148;border-radius:12px;padding:14px 18px 10px;max-width:520px;margin-top:22px}"
           ".nl-k{display:block;color:#9FB0C3;font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase}"
           ".nl p{margin:4px 0 6px;color:#9FB0C3;font-size:15px;line-height:1.4}"
-          ".nl iframe{max-width:100%}.nl-s{max-width:460px}.nl-s p{font-size:14px}"
+          ".nl p b{display:block;color:#E8E6E1;font-weight:600}.nl iframe{max-width:100%}.nl-s{max-width:460px}.nl-s p{font-size:14px}"
           ".endcta{margin-top:40px;padding-top:26px;border-top:1px solid #1E3148}.endcta .btns{display:flex;flex-wrap:wrap;gap:10px}")
 
 
