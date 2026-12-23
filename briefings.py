@@ -790,6 +790,7 @@ def newsletter_page(S):
 <span class="kicker">Fulcrum Brief · Newsletter</span>
 <h1>Free weekly briefing</h1>
 <ul>
+{f"<li><b>{e(CHECKLIST_OFFER)}</b>, one page, in your welcome email.</li>" if CHECKLIST_OFFER_ON else ""}
 <li>Every Saturday: the week's wars, war tech and spy stories, in one short email.</li>
 <li>What they mean for you: your bills, your savings, your safety.</li>
 <li>Every claim sourced. Free, and you can unsubscribe any time.</li>
