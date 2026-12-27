@@ -163,7 +163,7 @@ news_cards = "\n".join(f"""      <a class="article" href="/news/{e(n["id"])}/">
         <span class="more">Read in the newsroom →</span>
       </a>""" for n in NEWS[:6]) or '<p class="muted">News is on its way.</p>'
 
-short_cards = "\n".join(f'''      <a class="short" href="https://www.youtube.com/shorts/{s["id"]}" target="_blank" rel="noopener">
+short_cards = "\n".join(f'''      <a class="short" href="https://www.youtube.com/shorts/{s["id"]}" target="_blank" rel="noopener" data-goatcounter-click="yt-short-home">
         <img src="shorts/{s["id"]}.jpg?v={ver("shorts/" + s["id"] + ".jpg")}" alt="{e(s["title"])}" loading="lazy" width="360" height="640">
         <span>{e(s["title"])}</span>
       </a>''' for s in S["shorts"])
@@ -173,7 +173,7 @@ topic_cards = "\n".join(f'''      <a class="topic" href="{TOPICS.get(t.get("slug
         <div><h3>{e(t["name"])}</h3><p>{e(t["text"])}</p></div>
       </a>''' for t in S["topics"])
 
-number_cards = "\n".join(f'''      <a class="num" href="{yt}{n["video"]}" target="_blank" rel="noopener">
+number_cards = "\n".join(f'''      <a class="num" href="{yt}{n["video"]}" target="_blank" rel="noopener" data-goatcounter-click="yt-watch-home-number">
         <img src="img/{n["img"]}" alt="{e(n["caption"])}" loading="lazy" width="960" height="540">
         <span>{e(n["caption"])}</span>
       </a>''' for n in S["numbers"])
@@ -341,7 +341,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="favicon.svg" alt="Fulcrum Brief logo">Fulcrum <b>Brief</b></a>
   <div class="links"><a href="#briefings">Briefings</a><a href="/news/">News</a><a href="/podcast/">Podcast</a><a href="#topics">Topics</a><a href="#about">About</a></div>
-  <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe<small>It's free</small></a>
+  <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="yt-sub-home-top">Subscribe<small>It's free</small></a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -349,12 +349,12 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
     <h1>Every war has a <span>pivot point.</span></h1>
     <p class="lead">{e(S["description"])}</p>
     <div class="ctas">
-      <a class="btn" href="{yt}{lead["id"]}" target="_blank" rel="noopener">Watch the latest</a>
+      <a class="btn" href="{yt}{lead["id"]}" target="_blank" rel="noopener" data-goatcounter-click="yt-watch-home-hero">Watch the latest</a>
       <a class="btn ghost" {vlink(lead)}>Sources &amp; transcript</a>
     </div>
     {briefings.newsletter_box("home")}
   </div>
-  <a class="feature" href="{yt}{lead["id"]}" target="_blank" rel="noopener">
+  <a class="feature" href="{yt}{lead["id"]}" target="_blank" rel="noopener" data-goatcounter-click="yt-watch-home-feature">
     <div class="thumb"><img src="thumbs/{lead["thumb"]}?v={ver("thumbs/" + lead["thumb"])}" alt="{e(lead["title"])}" width="640" height="360"><span class="play"></span></div>
     <div class="meta"><span class="kicker">Latest briefing · {e(lead["date"])}</span><h2>{e(lead["title"])}</h2></div>
   </a>
@@ -401,7 +401,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   </section>
 
   <section id="shorts">
-    <div class="sechead"><h2 class="sec">In <span>60 seconds</span></h2><a href="https://www.youtube.com/@FulcrumBrief/shorts" target="_blank" rel="noopener">All Shorts →</a></div>
+    <div class="sechead"><h2 class="sec">In <span>60 seconds</span></h2><a href="https://www.youtube.com/@FulcrumBrief/shorts" target="_blank" rel="noopener" data-goatcounter-click="yt-shorts-all-home">All Shorts →</a></div>
     <div class="shorts">
 {short_cards}
     </div>
@@ -470,7 +470,7 @@ footer .wrap{{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
   <div class="subscribe">
     <h2>From the front lines to your bottom line</h2>
     <p>New scenarios, hour by hour, every week.</p>
-    <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube<small>It's free · new briefings every week</small></a>
+    <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="yt-sub-home-bottom">Subscribe on YouTube<small>It's free · new briefings every week</small></a>
   </div>
 </main>
 
@@ -517,6 +517,41 @@ def no_github():
 
 
 no_github()
+
+
+# ---------- every YouTube link carries a click name (main, 27 Dec 2026) ----------
+# web_stats.py counts only names that start with "yt-". Links named in the templates keep their name; whatever is
+# left (old news pages on disk, links inside descriptions, profile links) gets yt-<kind>-<page> here.
+YT_LINK = re.compile(r'<a\b[^>]*href="https://(?:(?:www\.|m\.)?youtube\.com|youtu\.be)[^>]*>')
+
+
+def tag_youtube():
+    named = left = 0
+    for root, dirs, files in os.walk(HERE):
+        dirs[:] = [x for x in dirs if x not in (".git", "__pycache__")]
+        for f in files:
+            if not f.endswith(".html"): continue
+            p = os.path.join(root, f); t = open(p, encoding="utf-8", newline="").read()
+            part = os.path.relpath(root, HERE).replace(os.sep, "/").split("/")
+            where = ("home" if f == "index.html" else f[:-5]) if part[0] == "." else (part[1] if part[0] in ("briefing", "topics") and len(part) > 1 else part[0])
+
+            def name(m):
+                nonlocal named
+                a = m.group(0)
+                if "data-goatcounter-click=" in a: return a
+                kind = ("sub-top" if "sub_confirmation" in a and 'class="btn sub"' in a else "sub" if "sub_confirmation" in a
+                        else "short" if "/shorts/" in a else "playlist" if "/playlist" in a
+                        else "channel" if "/@" in a else "section" if re.search(r"[?&;]t=\d", a) else "watch")
+                named += 1
+                return a[:-1] + f' data-goatcounter-click="yt-{kind}-{where}">'
+            n = YT_LINK.sub(name, t)
+            if n != t: open(p, "w", encoding="utf-8", newline="").write(n)
+            left += sum('data-goatcounter-click="yt-' not in a for a in YT_LINK.findall(n))
+    print(f"tag_youtube: {named} links named, {left} without a yt- name")
+    assert not left, "YouTube links without a yt- click name"
+
+
+tag_youtube()
 
 if "--publish" in sys.argv:
     def git(*a):

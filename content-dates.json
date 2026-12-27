@@ -1,0 +1,90 @@
+{
+ "russia-oil-war": {
+  "fp": "fb83e524c6e1a56f7980784f48adbab6",
+  "date": "2026-12-08"
+ },
+ "russia-nato-war": {
+  "fp": "8467d2363d5d5426ad0349a57448f28b",
+  "date": "2026-12-13"
+ },
+ "trump-china-carriers": {
+  "fp": "946a720cdd5c3c00db4fb5a4cc126c58",
+  "date": "2026-12-03"
+ },
+ "trump-iran-decision": {
+  "fp": "04fce9d7d10762241cef7c065b86b285",
+  "date": "2026-12-03"
+ },
+ "ukraine-space-war": {
+  "fp": "b1b347dd3fd920eac749b5d26b194793",
+  "date": "2026-12-11"
+ },
+ "war-preparedness": {
+  "fp": "1a8ccc9fe54f0d47fc62edc82fe19693",
+  "date": "2026-12-18"
+ },
+ "oil-gates": {
+  "fp": "4386f6ab14c90bdf1ef272b63775ef5d",
+  "date": "2026-12-09"
+ },
+ "taiwan-blockade": {
+  "fp": "a3fe770a63d837f49fe407e6be125668",
+  "date": "2026-12-09"
+ },
+ "secret-war-global": {
+  "fp": "848cdb848574ef282fc9c1317812579b",
+  "date": "2026-12-08"
+ },
+ "russia-nuclear-scenario": {
+  "fp": "20efa465d8cbcc95979de7d2a4e48c69",
+  "date": "2026-12-09"
+ },
+ "iran-blockade-72h": {
+  "fp": "4139fbcbd6b5fdfe9bbfe1c3fd89cb70",
+  "date": "2026-12-08"
+ },
+ "us-grid-24h": {
+  "fp": "30f0ad18623d171cec157536b4b6ea6e",
+  "date": "2026-12-08"
+ },
+ "north-korea-collapse-72h": {
+  "fp": "5da9ba2d1138ad67ea3fe3d6d8a1c81a",
+  "date": "2026-12-09"
+ },
+ "russia-space-nuke-24h": {
+  "fp": "9d68e7b3cc561ae469597c29776f3731",
+  "date": "2026-12-13"
+ },
+ "n6-sequel-sirens": {
+  "fp": "ab36902f11415f3b6f2a4e1e8f3f6ed0",
+  "date": "2026-12-11"
+ },
+ "day-after-war": {
+  "fp": "ce1cc36d5e5cee516f3d483da1182729",
+  "date": "2026-12-14"
+ },
+ "russia-oil-ports-72h": {
+  "fp": "5c0d2a8f19fa88ce5e8266f6822a390f",
+  "date": "2026-12-14"
+ },
+ "nato-without-america": {
+  "fp": "26b1f7f9d9bf5ea2b30c4cd1cea81385",
+  "date": "2026-12-16"
+ },
+ "arctic-svalbard-72h": {
+  "fp": "37ca4ca0e9ccf8dd1dc920167e25cb42",
+  "date": "2026-12-18"
+ },
+ "india-pakistan-next-war": {
+  "fp": "b46861d48d46a4b055172f647580f495",
+  "date": "2026-12-25"
+ },
+ "china-japan-us-72h": {
+  "fp": "dc7ab4d95ae75bbfef8a7a639fd8d52e",
+  "date": "2026-12-23"
+ },
+ "atlantic-cables": {
+  "fp": "5cd4e5fecb8c183d989dba3da186dad0",
+  "date": "2026-12-25"
+ }
+}

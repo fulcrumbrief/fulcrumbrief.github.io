@@ -6,11 +6,14 @@ the most complete text version. Thread parts are joined; images are saved locall
 Writes /news/index.html and returns the items for the home page. Falls back to newsroom-cache.json.
 """
 import datetime
+import glob
 import html
 import json
 import os
 import re
+import runpy
 import subprocess
+import time
 
 import briefings
 
@@ -37,6 +40,22 @@ def rich(text, facets):
         pos = en
     out.append(e(b[pos:].decode("utf-8", "ignore")))
     return "".join(out)
+
+
+def batch_sources():
+    """{post text: [source urls]} from sources=[...] in the batch files. Since 26 Dec 2026 posts and replies name no
+    sources (host), so the newsroom takes them from there."""
+    out = {}
+    for fp in glob.glob(os.path.join(HERE, "..", "batches", "*_posts.py")):
+        if time.time() - os.path.getmtime(fp) > 45 * 86400:
+            continue
+        try:
+            for p in runpy.run_path(fp).get("POSTS", []):
+                if p.get("sources"):
+                    out[p["text"].strip()] = p["sources"]
+        except Exception as ex:  # noqa: BLE001
+            print("sources not read:", os.path.basename(fp), ex)
+    return out
 
 
 def fetch(limit=80):
@@ -79,6 +98,7 @@ def fetch(limit=80):
             roots[p["uri"]] = dict(id=rkey, text=rec.get("text", ""), html=rich(rec.get("text", ""), rec.get("facets")), created=rec["createdAt"], img=img,
                                    link=f"https://bsky.app/profile/{ACTOR}/post/{rkey}")
         out = []
+        srcs = batch_sources()
         for uri, r in roots.items():
             pairs = [(r["text"], r["html"])] + [(t, h) for _, t, h in sorted(parts.get(uri, []))]
             pairs = [(t.strip(), h) for t, h in pairs if t.strip() and not t.strip().lower().startswith(SKIP)]
@@ -96,7 +116,7 @@ def fetch(limit=80):
                     local = ""
             dt = datetime.datetime.fromisoformat(r["created"].replace("Z", "+00:00"))
             out.append(dict(id=r["id"], body=body, html=htmls, img=local, link=r["link"], iso=dt.isoformat(),
-                            date=dt.strftime("%b %d, %Y")))
+                            date=dt.strftime("%b %d, %Y"), sources=srcs.get(r["text"].strip(), [])))
         # posts_with_replies also lists our outreach replies, so 100 items reach back fewer days: keep older
         # briefs from the cache instead of letting them drop off the page.
         if os.path.exists(cache):
@@ -129,6 +149,9 @@ CSS = """<style>
 def item_html(n):
     hs = n.get("html") or [e(b) for b in n["body"]]
     rest = "".join(f"<p>{h}</p>" for h in hs[1:])
+    if n.get("sources"):
+        rest += "<p>Sources: " + ", ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(re.sub(r"^www[.]", "", u.split("/")[2]))}</a>'
+                                           for u in n["sources"]) + "</p>"
     img = f'<img src="/{n["img"]}" alt="" loading="lazy">' if n["img"] else ""
     return (f'<article class="item{"" if img else " noimg"}" id="n-{e(n["id"])}">{img}<div>'
             f'<span class="kicker">News · {e(n["date"])}</span><p class="lead">{hs[0]}</p>{rest}'

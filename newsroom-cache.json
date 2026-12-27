@@ -1,5 +1,72 @@
 [
  {
+  "id": "3n5lwgepk7b23",
+  "body": [
+   "About an hour after the Christmas truce ended, Russian missiles hit Kyiv. One person is dead, 13 were taken to hospital, and the whole east bank lost its water. Moscow says it hit a power plant that supplied the military. The next truce is due to start in five days."
+  ],
+  "html": [
+   "About an hour after the Christmas truce ended, Russian missiles hit Kyiv. One person is dead, 13 were taken to hospital, and the whole east bank lost its water. Moscow says it hit a power plant that supplied the military. The next truce is due to start in five days."
+  ],
+  "img": "news/img/3n5lwgepk7b23.jpg",
+  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5lwgepk7b23",
+  "iso": "2026-12-26T20:15:05+00:00",
+  "date": "Dec 26, 2026",
+  "sources": [
+   "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends",
+   "https://www.timesofisrael.com/liveblog_entry/russian-strikes-on-kyiv-at-end-of-christmas-truce-kill-one-cut-off-water-supply-authorities-say"
+  ]
+ },
+ {
+  "id": "3n5lroex3yz24",
+  "body": [
+   "An Iran-backed militia in Iraq says it hit a US base in Kuwait on Thursday. Kuwait confirms a drone attack and says the drones came from Iraq. Two days earlier Iran itself claimed a strike on a US Patriot system there. US Central Command had no immediate comment."
+  ],
+  "html": [
+   "An Iran-backed militia in Iraq says it hit a US base in Kuwait on Thursday. Kuwait confirms a drone attack and says the drones came from Iraq. Two days earlier Iran itself claimed a strike on a US Patriot system there. US Central Command had no immediate comment."
+  ],
+  "img": "news/img/3n5lroex3yz24.jpg",
+  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5lroex3yz24",
+  "iso": "2026-12-26T18:50:05+00:00",
+  "date": "Dec 26, 2026",
+  "sources": [
+   "https://www.thenationalnews.com/news/gulf/2026/12/26/iraqs-kataib-hezbollah-claims-responsibility-for-drone-attack-on-kuwait/"
+  ]
+ },
+ {
+  "id": "3n5lm3k7gqx2d",
+  "body": [
+   "Update on the object Finland shot down: \"highly likely\" a Russian Kh-101 cruise missile, says President Stubb. It flew about 30 minutes over a NATO country, toward an ammunition depot. He sees no reason to call it deliberate. The Kremlin: it \"could have come from anywhere.\""
+  ],
+  "html": [
+   "Update on the object Finland shot down: &quot;highly likely&quot; a Russian Kh-101 cruise missile, says President Stubb. It flew about 30 minutes over a NATO country, toward an ammunition depot. He sees no reason to call it deliberate. The Kremlin: it &quot;could have come from anywhere.&quot;"
+  ],
+  "img": "news/img/3n5lm3k7gqx2d.jpg",
+  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5lm3k7gqx2d",
+  "iso": "2026-12-26T17:10:04+00:00",
+  "date": "Dec 26, 2026",
+  "sources": [
+   "https://kyivindependent.com/object-shot-down-in-finnish-airspace-highly-likely-russian-kh-101-cruise-missile-stubb-says/",
+   "https://www.abc.net.au/news/2026-12-26/finland-says-object-shot-down-likely-russian-cruise-missile/107537940"
+  ]
+ },
+ {
+  "id": "3n5lfnw4chj2y",
+  "body": [
+   "Fewer than 20 ships in the world do nothing but repair undersea cables. By 2040, about two thirds of the repair fleet reaches the end of its working life. Nearly all the data between continents runs through what they fix."
+  ],
+  "html": [
+   "Fewer than 20 ships in the world do nothing but repair undersea cables. By 2040, about two thirds of the repair fleet reaches the end of its working life. Nearly all the data between continents runs through what they fix."
+  ],
+  "img": "news/img/3n5lfnw4chj2y.jpg",
+  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5lfnw4chj2y",
+  "iso": "2026-12-26T15:15:04+00:00",
+  "date": "Dec 26, 2026",
+  "sources": [
+   "https://www.scientificamerican.com/article/iran-threats-expose-the-aging-fleet-that-repairs-undersea-internet-cables/",
+   "https://resources.telegeography.com/submarine-cable-maintenance-data"
+  ]
+ },
+ {
   "id": "3n5l3uyfpww2r",
   "body": [
    "Turkey signed a $2.5 billion deal for Russian S-400 missiles and got thrown out of the F-35 program for it. Now it's giving them up to get back in. Reuters' sources say they're going to Indonesia. Jakarta says that's not true. So where are they going?",
@@ -12,7 +79,8 @@
   "img": "news/img/3n5l3uyfpww2r.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5l3uyfpww2r",
   "iso": "2026-12-26T12:20:04+00:00",
-  "date": "Dec 26, 2026"
+  "date": "Dec 26, 2026",
+  "sources": []
  },
  {
   "id": "3n5jgdx677m2d",
@@ -27,7 +95,8 @@
   "img": "news/img/3n5jgdx677m2d.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5jgdx677m2d",
   "iso": "2026-12-25T20:22:04+00:00",
-  "date": "Dec 25, 2026"
+  "date": "Dec 25, 2026",
+  "sources": []
  },
  {
   "id": "3n5jb7hivux27",
@@ -42,7 +111,8 @@
   "img": "news/img/3n5jb7hivux27.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5jb7hivux27",
   "iso": "2026-12-25T18:50:05+00:00",
-  "date": "Dec 25, 2026"
+  "date": "Dec 25, 2026",
+  "sources": []
  },
  {
   "id": "3n5j3mnbtel26",
@@ -57,7 +127,8 @@
   "img": "news/img/3n5j3mnbtel26.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5j3mnbtel26",
   "iso": "2026-12-25T17:10:05+00:00",
-  "date": "Dec 25, 2026"
+  "date": "Dec 25, 2026",
+  "sources": []
  },
  {
   "id": "3n5iv6zmquc2r",
@@ -70,7 +141,8 @@
   "img": "news/img/3n5iv6zmquc2r.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5iv6zmquc2r",
   "iso": "2026-12-25T15:15:05+00:00",
-  "date": "Dec 25, 2026"
+  "date": "Dec 25, 2026",
+  "sources": []
  },
  {
   "id": "3n5ilg2vzqc2k",
@@ -85,7 +157,8 @@
   "img": "news/img/3n5ilg2vzqc2k.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5ilg2vzqc2k",
   "iso": "2026-12-25T12:20:04+00:00",
-  "date": "Dec 25, 2026"
+  "date": "Dec 25, 2026",
+  "sources": []
  },
  {
   "id": "3n5gpmrgavv2k",
@@ -98,7 +171,8 @@
   "img": "news/img/3n5gpmrgavv2k.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5gpmrgavv2k",
   "iso": "2026-12-24T18:30:05+00:00",
-  "date": "Dec 24, 2026"
+  "date": "Dec 24, 2026",
+  "sources": []
  },
  {
   "id": "3n5gklvi3qe23",
@@ -113,7 +187,8 @@
   "img": "news/img/3n5gklvi3qe23.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5gklvi3qe23",
   "iso": "2026-12-24T17:00:07+00:00",
-  "date": "Dec 24, 2026"
+  "date": "Dec 24, 2026",
+  "sources": []
  },
  {
   "id": "3n5geq55kjy26",
@@ -126,7 +201,8 @@
   "img": "news/img/3n5geq55kjy26.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5geq55kjy26",
   "iso": "2026-12-24T15:15:07+00:00",
-  "date": "Dec 24, 2026"
+  "date": "Dec 24, 2026",
+  "sources": []
  },
  {
   "id": "3n5g2x5ni6x2y",
@@ -141,7 +217,8 @@
   "img": "news/img/3n5g2x5ni6x2y.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5g2x5ni6x2y",
   "iso": "2026-12-24T12:20:05+00:00",
-  "date": "Dec 24, 2026"
+  "date": "Dec 24, 2026",
+  "sources": []
  },
  {
   "id": "3n5efg3vf6n2p",
@@ -156,7 +233,8 @@
   "img": "news/img/3n5efg3vf6n2p.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5efg3vf6n2p",
   "iso": "2026-12-23T20:22:04+00:00",
-  "date": "Dec 23, 2026"
+  "date": "Dec 23, 2026",
+  "sources": []
  },
  {
   "id": "3n5e75vfs2k2k",
@@ -171,7 +249,8 @@
   "img": "news/img/3n5e75vfs2k2k.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5e75vfs2k2k",
   "iso": "2026-12-23T18:30:06+00:00",
-  "date": "Dec 23, 2026"
+  "date": "Dec 23, 2026",
+  "sources": []
  },
  {
   "id": "3n5dub64kjr2r",
@@ -184,7 +263,8 @@
   "img": "news/img/3n5dub64kjr2r.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5dub64kjr2r",
   "iso": "2026-12-23T15:15:05+00:00",
-  "date": "Dec 23, 2026"
+  "date": "Dec 23, 2026",
+  "sources": []
  },
  {
   "id": "3n5dkiaovlq2k",
@@ -199,7 +279,8 @@
   "img": "news/img/3n5dkiaovlq2k.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5dkiaovlq2k",
   "iso": "2026-12-23T12:20:05+00:00",
-  "date": "Dec 23, 2026"
+  "date": "Dec 23, 2026",
+  "sources": []
  },
  {
   "id": "3n5btq7jcz72d",
@@ -212,7 +293,8 @@
   "img": "news/img/3n5btq7jcz72d.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5btq7jcz72d",
   "iso": "2026-12-22T20:00:16+00:00",
-  "date": "Dec 22, 2026"
+  "date": "Dec 22, 2026",
+  "sources": []
  },
  {
   "id": "3n5bldoqfre2s",
@@ -225,7 +307,8 @@
   "img": "news/img/3n5bldoqfre2s.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5bldoqfre2s",
   "iso": "2026-12-22T17:30:06+00:00",
-  "date": "Dec 22, 2026"
+  "date": "Dec 22, 2026",
+  "sources": []
  },
  {
   "id": "3n5bdsbp5fb2s",
@@ -238,7 +321,8 @@
   "img": "news/img/3n5bdsbp5fb2s.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5bdsbp5fb2s",
   "iso": "2026-12-22T15:15:06+00:00",
-  "date": "Dec 22, 2026"
+  "date": "Dec 22, 2026",
+  "sources": []
  },
  {
   "id": "3n5azzc4rb52x",
@@ -251,7 +335,8 @@
   "img": "news/img/3n5azzc4rb52x.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n5azzc4rb52x",
   "iso": "2026-12-22T12:20:04+00:00",
-  "date": "Dec 22, 2026"
+  "date": "Dec 22, 2026",
+  "sources": []
  },
  {
   "id": "3n57eibkdtj2n",
@@ -266,7 +351,8 @@
   "img": "news/img/3n57eibkdtj2n.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n57eibkdtj2n",
   "iso": "2026-12-21T20:22:05+00:00",
-  "date": "Dec 21, 2026"
+  "date": "Dec 21, 2026",
+  "sources": []
  },
  {
   "id": "3n574m62eft24",
@@ -279,7 +365,8 @@
   "img": "news/img/3n574m62eft24.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n574m62eft24",
   "iso": "2026-12-21T18:01:05+00:00",
-  "date": "Dec 21, 2026"
+  "date": "Dec 21, 2026",
+  "sources": []
  },
  {
   "id": "3n56ko5diqo24",
@@ -292,7 +379,8 @@
   "img": "news/img/3n56ko5diqo24.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n56ko5diqo24",
   "iso": "2026-12-21T12:40:04+00:00",
-  "date": "Dec 21, 2026"
+  "date": "Dec 21, 2026",
+  "sources": []
  },
  {
   "id": "3n56fw7gvwu2n",
@@ -305,7 +393,8 @@
   "img": "news/img/3n56fw7gvwu2n.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n56fw7gvwu2n",
   "iso": "2026-12-21T11:15:06+00:00",
-  "date": "Dec 21, 2026"
+  "date": "Dec 21, 2026",
+  "sources": []
  },
  {
   "id": "3n54rx7gncf2x",
@@ -318,7 +407,8 @@
   "img": "news/img/3n54rx7gncf2x.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n54rx7gncf2x",
   "iso": "2026-12-20T19:45:05+00:00",
-  "date": "Dec 20, 2026"
+  "date": "Dec 20, 2026",
+  "sources": []
  },
  {
   "id": "3n54qbn5eqg25",
@@ -333,7 +423,8 @@
   "img": "news/img/3n54qbn5eqg25.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n54qbn5eqg25",
   "iso": "2026-12-20T19:15:08+00:00",
-  "date": "Dec 20, 2026"
+  "date": "Dec 20, 2026",
+  "sources": []
  },
  {
   "id": "3n54nr3xkcg2s",
@@ -346,7 +437,8 @@
   "img": "news/img/3n54nr3xkcg2s.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n54nr3xkcg2s",
   "iso": "2026-12-20T18:30:05+00:00",
-  "date": "Dec 20, 2026"
+  "date": "Dec 20, 2026",
+  "sources": []
  },
  {
   "id": "3n54cufkfls25",
@@ -359,7 +451,8 @@
   "img": "news/img/3n54cufkfls25.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n54cufkfls25",
   "iso": "2026-12-20T15:15:05+00:00",
-  "date": "Dec 20, 2026"
+  "date": "Dec 20, 2026",
+  "sources": []
  },
  {
   "id": "3n53zwbqlhe2s",
@@ -372,7 +465,8 @@
   "img": "news/img/3n53zwbqlhe2s.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n53zwbqlhe2s",
   "iso": "2026-12-20T12:35:04+00:00",
-  "date": "Dec 20, 2026"
+  "date": "Dec 20, 2026",
+  "sources": []
  },
  {
   "id": "3n527smwlnt24",
@@ -385,7 +479,8 @@
   "img": "news/img/3n527smwlnt24.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n527smwlnt24",
   "iso": "2026-12-19T19:15:05+00:00",
-  "date": "Dec 19, 2026"
+  "date": "Dec 19, 2026",
+  "sources": []
  },
  {
   "id": "3n522s6qaym2x",
@@ -400,7 +495,8 @@
   "img": "news/img/3n522s6qaym2x.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n522s6qaym2x",
   "iso": "2026-12-19T17:45:21+00:00",
-  "date": "Dec 19, 2026"
+  "date": "Dec 19, 2026",
+  "sources": []
  },
  {
   "id": "3n4zybpewuo25",
@@ -413,7 +509,8 @@
   "img": "news/img/3n4zybpewuo25.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4zybpewuo25",
   "iso": "2026-12-19T17:00:21+00:00",
-  "date": "Dec 19, 2026"
+  "date": "Dec 19, 2026",
+  "sources": []
  },
  {
   "id": "3n4zsficezc2w",
@@ -426,7 +523,8 @@
   "img": "news/img/3n4zsficezc2w.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4zsficezc2w",
   "iso": "2026-12-19T15:15:05+00:00",
-  "date": "Dec 19, 2026"
+  "date": "Dec 19, 2026",
+  "sources": []
  },
  {
   "id": "3n4zjhetmmn2m",
@@ -439,7 +537,8 @@
   "img": "news/img/3n4zjhetmmn2m.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4zjhetmmn2m",
   "iso": "2026-12-19T12:35:05+00:00",
-  "date": "Dec 19, 2026"
+  "date": "Dec 19, 2026",
+  "sources": []
  },
  {
   "id": "3n4xszp2cjs2e",
@@ -454,7 +553,8 @@
   "img": "news/img/3n4xszp2cjs2e.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4xszp2cjs2e",
   "iso": "2026-12-18T20:21:04+00:00",
-  "date": "Dec 18, 2026"
+  "date": "Dec 18, 2026",
+  "sources": []
  },
  {
   "id": "3n4xpdqmyt424",
@@ -467,7 +567,8 @@
   "img": "news/img/3n4xpdqmyt424.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4xpdqmyt424",
   "iso": "2026-12-18T19:15:06+00:00",
-  "date": "Dec 18, 2026"
+  "date": "Dec 18, 2026",
+  "sources": []
  },
  {
   "id": "3n4xjhz67232s",
@@ -480,7 +581,8 @@
   "img": "news/img/3n4xjhz67232s.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4xjhz67232s",
   "iso": "2026-12-18T17:30:07+00:00",
-  "date": "Dec 18, 2026"
+  "date": "Dec 18, 2026",
+  "sources": []
  },
  {
   "id": "3n4xbwm2y4g2s",
@@ -493,7 +595,8 @@
   "img": "news/img/3n4xbwm2y4g2s.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4xbwm2y4g2s",
   "iso": "2026-12-18T15:15:06+00:00",
-  "date": "Dec 18, 2026"
+  "date": "Dec 18, 2026",
+  "sources": []
  },
  {
   "id": "3n4wyyhffof25",
@@ -506,7 +609,8 @@
   "img": "news/img/3n4wyyhffof25.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4wyyhffof25",
   "iso": "2026-12-18T12:35:05+00:00",
-  "date": "Dec 18, 2026"
+  "date": "Dec 18, 2026",
+  "sources": []
  },
  {
   "id": "3n4v7pnvtxr2o",
@@ -519,7 +623,8 @@
   "img": "news/img/3n4v7pnvtxr2o.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4v7pnvtxr2o",
   "iso": "2026-12-17T19:30:06+00:00",
-  "date": "Dec 17, 2026"
+  "date": "Dec 17, 2026",
+  "sources": []
  },
  {
   "id": "3n4v4edrtvy2v",
@@ -532,7 +637,8 @@
   "img": "news/img/3n4v4edrtvy2v.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4v4edrtvy2v",
   "iso": "2026-12-17T18:30:05+00:00",
-  "date": "Dec 17, 2026"
+  "date": "Dec 17, 2026",
+  "sources": []
  },
  {
   "id": "3n4uwik6dha2x",
@@ -545,7 +651,8 @@
   "img": "news/img/3n4uwik6dha2x.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4uwik6dha2x",
   "iso": "2026-12-17T16:45:04+00:00",
-  "date": "Dec 17, 2026"
+  "date": "Dec 17, 2026",
+  "sources": []
  },
  {
   "id": "3n4uishboos2m",
@@ -558,7 +665,8 @@
   "img": "news/img/3n4uishboos2m.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4uishboos2m",
   "iso": "2026-12-17T12:40:04+00:00",
-  "date": "Dec 17, 2026"
+  "date": "Dec 17, 2026",
+  "sources": []
  },
  {
   "id": "3n4ueve37yw2e",
@@ -571,7 +679,8 @@
   "img": "news/img/3n4ueve37yw2e.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4ueve37yw2e",
   "iso": "2026-12-17T11:30:06+00:00",
-  "date": "Dec 17, 2026"
+  "date": "Dec 17, 2026",
+  "sources": []
  },
  {
   "id": "3n4ss5njuzc2s",
@@ -586,7 +695,8 @@
   "img": "news/img/3n4ss5njuzc2s.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4ss5njuzc2s",
   "iso": "2026-12-16T20:22:04+00:00",
-  "date": "Dec 16, 2026"
+  "date": "Dec 16, 2026",
+  "sources": []
  },
  {
   "id": "3n4rydk5c3v2o",
@@ -601,7 +711,8 @@
   "img": "news/img/3n4rydk5c3v2o.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4rydk5c3v2o",
   "iso": "2026-12-16T12:40:04+00:00",
-  "date": "Dec 16, 2026"
+  "date": "Dec 16, 2026",
+  "sources": []
  },
  {
   "id": "3n4pqjrjwjv24",
@@ -616,7 +727,8 @@
   "img": "news/img/3n4pqjrjwjv24.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4pqjrjwjv24",
   "iso": "2026-12-15T15:15:04+00:00",
-  "date": "Dec 15, 2026"
+  "date": "Dec 15, 2026",
+  "sources": []
  },
  {
   "id": "3n4phlodhwg2w",
@@ -631,7 +743,8 @@
   "img": "news/img/3n4phlodhwg2w.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4phlodhwg2w",
   "iso": "2026-12-15T12:35:04+00:00",
-  "date": "Dec 15, 2026"
+  "date": "Dec 15, 2026",
+  "sources": []
  },
  {
   "id": "3n4nrf6o5ok2x",
@@ -646,7 +759,8 @@
   "img": "news/img/3n4nrf6o5ok2x.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4nrf6o5ok2x",
   "iso": "2026-12-14T20:25:04+00:00",
-  "date": "Dec 14, 2026"
+  "date": "Dec 14, 2026",
+  "sources": []
  },
  {
   "id": "3n4nkxlnwcu2v",
@@ -1086,65 +1200,5 @@
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n3ugu7l6zb2f",
   "iso": "2026-12-04T18:40:04+00:00",
   "date": "Dec 04, 2026"
- },
- {
-  "id": "3n3rwfd3kna2f",
-  "body": [
-   "Strait of Hormuz: the US has lost 69 drones since the Iran war began on 28 Feb, eight of them last month, The New York Times reports, citing US officials. The Pentagon says most of the report is inaccurate. 🧵",
-   "Tehran is talking big too. Iran's armed forces chief said there would be no need to close Hormuz \"because there would be nothing left to pass through it.\" Brent settled at $94.79 on 1 Dec (Reuters). Watch the Senate's Iran funding fight before the 11 Dec deadline."
-  ],
-  "html": [
-   "Strait of Hormuz: the US has lost 69 drones since the Iran war began on 28 Feb, eight of them last month, The New York Times reports, citing US officials. The Pentagon says most of the report is inaccurate. 🧵",
-   "Tehran is talking big too. Iran&#x27;s armed forces chief said there would be no need to close Hormuz &quot;because there would be nothing left to pass through it.&quot; Brent settled at $94.79 on 1 Dec (Reuters). Watch the Senate&#x27;s Iran funding fight before the 11 Dec deadline."
-  ],
-  "img": "news/img/3n3rwfd3kna2f.jpg",
-  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n3rwfd3kna2f",
-  "iso": "2026-12-03T18:40:05+00:00",
-  "date": "Dec 03, 2026"
- },
- {
-  "id": "3n3pncfz6kf2d",
-  "body": [
-   "New full video: if Russia used one nuclear weapon in Ukraine, the first 24 hours, hour by hour.\n\nBuilt on public statements only. In Sept 2022 Washington warned of \"catastrophic consequences\" and said it had told Moscow what they would be, privately.",
-   "Watch: youtu.be/_ieKPS3D0AI\n\nSources for every claim: fulcrumbrief.github...."
-  ],
-  "html": [
-   "New full video: if Russia used one nuclear weapon in Ukraine, the first 24 hours, hour by hour.\n\nBuilt on public statements only. In Sept 2022 Washington warned of &quot;catastrophic consequences&quot; and said it had told Moscow what they would be, privately.",
-   "Watch: <a href=\"https://youtu.be/_ieKPS3D0AI\" target=\"_blank\" rel=\"noopener\">youtu.be/_ieKPS3D0AI</a>\n\nSources for every claim: <a href=\"https://fulcrumbrief.github.io/briefing/russia-nuclear-scenario/#sources\" target=\"_blank\" rel=\"noopener\">fulcrumbrief.github....</a>"
-  ],
-  "img": "news/img/3n3pncfz6kf2d.jpg",
-  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n3pncfz6kf2d",
-  "iso": "2026-12-02T20:52:04+00:00",
-  "date": "Dec 02, 2026"
- },
- {
-  "id": "3n3pfwf4mbc2e",
-  "body": [
-   "Strait of Hormuz: Iran's navy says another tanker caught fire early Wednesday after hitting a mine in the eastern strait (Reuters). A US official told ABC News that Iran's latest claims are false. 🧵",
-   "Why it matters at home: insurers and tanker owners price risk, not press releases. US gas was $3.51 a gallon on 30 Nov (AAA). Watch whether UKMTO confirms new hits this week."
-  ],
-  "html": [
-   "Strait of Hormuz: Iran&#x27;s navy says another tanker caught fire early Wednesday after hitting a mine in the eastern strait (Reuters). A US official told ABC News that Iran&#x27;s latest claims are false. 🧵",
-   "Why it matters at home: insurers and tanker owners price risk, not press releases. US gas was $3.51 a gallon on 30 Nov (AAA). Watch whether UKMTO confirms new hits this week."
-  ],
-  "img": "news/img/3n3pfwf4mbc2e.jpg",
-  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n3pfwf4mbc2e",
-  "iso": "2026-12-02T18:40:04+00:00",
-  "date": "Dec 02, 2026"
- },
- {
-  "id": "3n3mvhhy3xo2e",
-  "body": [
-   "Kyiv strike: Russia hit Ukraine in daylight on 1 Dec with 4 ballistic and 36 cruise missiles plus nearly 100 drones, Zelensky says (preliminary). Some were shot down. A bridge crossing in Cherkasy was hit and detours are being set up. 🧵",
-   "What to watch: whether the strikes on bridges and rail keep going. That is what moves troops, fuel and grain, and it is where interceptors are now scarcest."
-  ],
-  "html": [
-   "Kyiv strike: Russia hit Ukraine in daylight on 1 Dec with 4 ballistic and 36 cruise missiles plus nearly 100 drones, Zelensky says (preliminary). Some were shot down. A bridge crossing in Cherkasy was hit and detours are being set up. 🧵",
-   "What to watch: whether the strikes on bridges and rail keep going. That is what moves troops, fuel and grain, and it is where interceptors are now scarcest."
-  ],
-  "img": "news/img/3n3mvhhy3xo2e.jpg",
-  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n3mvhhy3xo2e",
-  "iso": "2026-12-01T18:40:05+00:00",
-  "date": "Dec 01, 2026"
  }
 ]

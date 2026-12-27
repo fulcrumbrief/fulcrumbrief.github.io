@@ -189,7 +189,7 @@ def parse_srt(text):
     return cues
 
 
-def transcript_html(cues, chapters, vid):
+def transcript_html(cues, chapters, vid, slug):
     """Transcript split under the chapter headings, in readable paragraphs (~4 sentences)."""
     bounds = chapters or [(0, "")]
     parts = []
@@ -202,7 +202,7 @@ def transcript_html(cues, chapters, vid):
         sents = re.split(r"(?<=[.!?…])\s+(?=[A-Z\"“])", text)
         paras = [" ".join(sents[k:k + 4]) for k in range(0, len(sents), 4)]
         if label:
-            parts.append(f'<h3><a href="https://www.youtube.com/watch?v={vid}&amp;t={start}s" target="_blank" rel="noopener">'
+            parts.append(f'<h3><a href="https://www.youtube.com/watch?v={vid}&amp;t={start}s" target="_blank" rel="noopener" data-goatcounter-click="yt-section-{slug}">'
                          f'{start // 60}:{start % 60:02d}</a> {e(label)}</h3>')
         parts += [f"<p>{e(p)}</p>" for p in paras]
     return "\n".join(parts)
@@ -220,6 +220,37 @@ def live_meta(ids):
                             published=v["snippet"]["publishedAt"], public=v["status"]["privacyStatus"] == "public",
                             seconds=int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0))
     return out
+
+
+DATES = os.path.join(HERE, "content-dates.json")  # briefing slug -> fingerprint of its own content + day it last changed
+
+
+def fingerprint(v, c, faqs):
+    """Hash of what a briefing page itself says: title, summary, chapters, sections, sources, transcript, quick answers,
+    correction. Layout, tracking and boilerplate every description shares (newsletter line, "watch next") don't count."""
+    import hashlib
+    skip = re.compile(r"fulcrumbrief\.com/newsletter|free weekly briefing|^\s*(watch next|more on this war|full video|sources for every claim)", re.I)
+    txt = lambda ps: [re.sub(r"\s*https?://\S+", "", p).strip() for p in ps or [] if not skip.search(p)]
+    own = [c.get("title"), txt(c.get("summary")), c.get("chapters"), txt(c.get("notes")),
+           re.sub(r"<[^>]+>", " ", c.get("sources") or "").split(), [t for _, t in c.get("cues") or []], faqs, v.get("correction", "")]
+    return hashlib.md5(json.dumps(own, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def content_dates(pages):
+    """Sitemap lastmod = the day the page's own content last changed, never just the build day (main, 27 Dec 2026)."""
+    import datetime as _dt
+    seen = json.load(open(DATES, encoding="utf-8")) if os.path.exists(DATES) else {}
+    today = _dt.date.today().isoformat()
+    for v, c in pages:
+        slug, pub = slug_of(v["code"]), (c.get("published") or "")[:10]
+        fp, old = fingerprint(v, c, faq_for(slug)), seen.get(slug)
+        if not old:
+            seen[slug] = {"fp": fp, "date": pub or today}
+        elif old["fp"] != fp:
+            seen[slug] = {"fp": fp, "date": today}
+            print("content changed:", slug)
+    json.dump(seen, open(DATES, "w", encoding="utf-8"), indent=1)
+    return {k: x["date"] for k, x in seen.items()}
 
 
 def gather(S):
@@ -556,7 +587,7 @@ def briefing_page(S, v, c):
     chap = "".join(f'<li><a href="https://www.youtube.com/watch?v={vid}&amp;t={st}s" target="_blank" rel="noopener" data-goatcounter-click="yt-chapter-{slug_of(v['code'])}">'
                    f'<span>{st // 60}:{st % 60:02d}</span>{e(label)}</a></li>' for st, label in chapters)
     notes = "".join(f"<p>{e(p)}</p>" for p in c.get("notes", []))
-    trans = transcript_html(c.get("cues", []), chapters, vid)
+    trans = transcript_html(c.get("cues", []), chapters, vid, slug_of(v["code"]))
     # Public correction (site.json, per video): shown above the transcript; the spoken words are kept as said.
     corr_note = f'<p class="correction"><strong>{e(v["correction"])}</strong> <a href="/standards/#corrections">Corrections log</a></p>' if v.get("correction") else ""
     # Publication line like a news outlet (host 1 Dec 2026): US date and time in ET, machine-readable <time>.
@@ -891,12 +922,13 @@ def build_all(S):
     EPS = podcast_eps()
     open(os.path.join(HERE, "page.css"), "w", encoding="utf-8").write(PAGE_CSS)
     written, links, news = [], {}, []
+    changed = content_dates(pages)
     for v, c in pages:
         path, page = briefing_page(S, v, c)
         out = os.path.join(HERE, path.strip("/").replace("/", os.sep))
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(private(page))
-        written.append((path, (c.get("published") or "")[:10]))
+        written.append((path, max((c.get("published") or "")[:10], changed[slug_of(v["code"])])))
         news.append((path, c.get("published") or "", c.get("title") or ""))
         links[v["id"]] = path
     path, page = standards_page(S)
