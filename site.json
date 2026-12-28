@@ -10,6 +10,14 @@
  ],
  "videos": [
   {
+   "id": "bPAFdCNEPOU",
+   "thumb": "v33.jpg",
+   "date": "Dec 2026",
+   "title": "US Intelligence Blames Russia for the Deadly Blast in Serbia, Its Old Friend",
+   "blurb": "An explosives plant near Belgrade blew up on December 12, and US intelligence, in a preliminary assessment, believes Russia was behind it. Moscow denies it, and Serbia hasn't blamed anyone. Why would Russia hit its old friend? What is known, who says what, and what it means for any country that counts on a powerful friend.",
+   "code": "33_2026-12-28_serbia-factory"
+  },
+  {
    "id": "vqvcrNfg3BI",
    "thumb": "v22.jpg",
    "date": "Dec 2026",
@@ -39,7 +47,8 @@
    "date": "Dec 2026",
    "title": "Russia Has a Town on a NATO Island. America Might Have to Fight for It",
    "blurb": "Hour by hour, with one family in Duluth, Minnesota: what happens in the first 72 hours if Moscow tests NATO on Svalbard, the Arctic islands where Russia runs two mining towns and a 1920 treaty bans war, from the Bear Gap and Russia's submarines to the weather forecast on your phone. A scenario, labelled as one.",
-   "code": "19_2026-12-14_arctic-svalbard-72h", "correction": "Update, 28 December 2026: the video says Washington has funded eight new icebreakers. That number was out of date. Contracts for 11 Arctic Security Cutters have been awarded. The transcript below keeps the words as spoken."
+   "code": "19_2026-12-14_arctic-svalbard-72h",
+   "correction": "Update, 28 December 2026: the video says Washington has funded eight new icebreakers. That number was out of date. Contracts for 11 Arctic Security Cutters have been awarded. The transcript below keeps the words as spoken."
   },
   {
    "id": "n98095aWxe4",
@@ -420,8 +429,13 @@
   ],
   "corrections_policy": "If we get a fact wrong, we fix it in public. Write to us with the video, the timestamp and what is wrong. A confirmed error is corrected in the video description and on the briefing page, and logged below with the date and what changed. Corrections are never made silently.",
   "corrections": [
-   {"date": "28 Dec 2026", "video": "Russia Has a Town on a NATO Island: number of new US icebreakers", "url": "/briefing/arctic-svalbard-72h/", "text": "The video says Washington has funded eight new icebreakers. That number came from a November 2025 article and was out of date when the video aired. Contracts for 11 Arctic Security Cutters have been awarded, and three heavy Polar Security Cutters are funded as well. The source list on the briefing page is corrected, and a note sits above its transcript."},
-  {
+   {
+    "date": "28 Dec 2026",
+    "video": "Russia Has a Town on a NATO Island: number of new US icebreakers",
+    "url": "/briefing/arctic-svalbard-72h/",
+    "text": "The video says Washington has funded eight new icebreakers. That number came from a November 2025 article and was out of date when the video aired. Contracts for 11 Arctic Security Cutters have been awarded, and three heavy Polar Security Cutters are funded as well. The source list on the briefing page is corrected, and a note sits above its transcript."
+   },
+   {
     "date": "19 Dec 2026",
     "video": "Russia Has a Town on a NATO Island: retired satellite shown in an animation",
     "url": "/briefing/arctic-svalbard-72h/",
