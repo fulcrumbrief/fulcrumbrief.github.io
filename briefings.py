@@ -125,7 +125,7 @@ PUBLIC = [
     (re.compile(r"`[^`]*(?:/|\\|\.md|\.csv|\.py|\.json)[^`]*`", re.I), ""),
 ]
 DROP_LINE = re.compile(r"^(\|\s*)?(not used|downloaded, not used)|no intro sting in this video|^\*\*?note"
-                       r"|^(-\s*)?\*\*(edit notes?|not in the research file)|script system|the host (also )?read", re.I)
+                       r"|^(-\s*)?\*\*(edit notes?|not in the research file)|script system|the host (also )?read|^website sources page:|social system|no credit lines in the youtube", re.I)
 
 
 def public(s):
