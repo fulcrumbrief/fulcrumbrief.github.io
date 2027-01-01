@@ -268,6 +268,8 @@ def gather(S):
             m = meta.get(v["id"])
             desc = m["description"] if m else open(os.path.join(d, "description-live.txt"), encoding="utf-8").read()
             summary, chapters, notes = parse_description(desc)
+            # the description's own newsletter line stays on YouTube; our pages have the Saturday Letter box instead (1 Jan 2027)
+            summary = [x for x in summary if not re.match(r"\s*free weekly briefing, every saturday", x, re.I)]
             # site.json "page_text" {old: new}: dated updates on our page while the YouTube description waits for the host (1 Jan 2027)
             for a, b in (v.get("page_text") or {}).items():
                 if not any(a in x for x in summary):
@@ -306,7 +308,11 @@ def analytics_head(S):
 # ---------- free weekly newsletter (host 20 Dec 2026, via main) ----------
 # Secondary to YouTube everywhere: smaller, navy/slate, always after the YouTube buttons. Never in YouTube descriptions.
 NL_FORM = "6556d6aa-8776-4d7e-83aa-9deedbdab4ef"
-NL_LINE = "Every Saturday: the week's wars, war tech and spy stories, and what they mean for you. Sourced. Free."
+# Positioning set by main 1 Jan 2027 (host: the old promo line sounded lame). Never again: "wars, weapons and spies",
+# "war tech and spy stories", "weekly briefing" as its name, "every claim sourced" about the letter.
+NL_NAME = "The Saturday Letter"
+NL_HOOK = "The part of the war nobody puts on a map."
+NL_LINE = f"{NL_HOOK} One private letter from Damyan, every Saturday. Free."
 
 
 # Checklist offer (manager check 23 Dec 2026). ON since 23 Dec: main confirmed the PDF link is in the live welcome email.
@@ -319,7 +325,7 @@ def newsletter_box(where, small=False, view_ev="", click_ev=""):
     """The beehiiv sign-up box. `where` names the page for GoatCounter (newsletter-signup-view-<where> / -click-<where>)."""
     ev = (f' data-nl-view="{e(view_ev)}"' if view_ev else "") + (f' data-nl-click="{e(click_ev)}"' if click_ev else "")
     return (f'<div class="nl{" nl-s" if small else ""}" data-nl="{e(where)}"{ev}>'
-            f'<span class="nl-k">Free weekly briefing</span><p>{f"<b>{e(CHECKLIST_OFFER)}.</b> " if CHECKLIST_OFFER_ON else ""}{e(NL_LINE)}</p>'
+            f'<span class="nl-k">{e(NL_NAME)}</span><p>{f"<b>{e(CHECKLIST_OFFER)}.</b> " if CHECKLIST_OFFER_ON else ""}{e(NL_LINE)}</p>'
             f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{NL_FORM}"></script></div>')
 
 
@@ -424,7 +430,7 @@ def llms_txt(S, pages):
     out = ["# Fulcrum Brief", "", "> The pivot points of global power. War and conflict, and what they do to your money and your "
            "life: hour-by-hour scenarios built on published war games, official documents and named sources. Every claim is "
            "checked; full sources are listed on each briefing page.", "",
-           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", f"- All briefings: {S['url']}/briefings/", f"- Newsroom (every news brief has its own page, /news/<id>/): {S['url']}/news/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", f"- Free weekly newsletter (every Saturday): {S['url']}/newsletter/", "",
+           f"- Standards and corrections: {S['url']}/standards/", f"- Podcast (audio edition of every briefing): {S['url']}/podcast/", f"- Press and partners: {S['url']}/press/", f"- All briefings: {S['url']}/briefings/", f"- Newsroom (every news brief has its own page, /news/<id>/): {S['url']}/news/", "- YouTube channel: https://www.youtube.com/@FulcrumBrief", f"- {NL_NAME} (free newsletter, every Saturday): {S['url']}/newsletter/", "",
            "## Briefings (one per video, with transcript, chapters and full sources)", ""]
     for v, c in pages:
         title = c.get("title") or v["title"]
@@ -816,28 +822,29 @@ def private(t):
 def newsletter_page(S):
     """/newsletter/: the address every video description and spoken line points to (host OK 20 Dec 2026, via main)."""
     url = S["url"] + "/newsletter/"
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Free weekly briefing | Fulcrum Brief", "url": url,
-          "description": "A free email every Saturday: the week's wars, war tech and spy stories, and what they mean for you.",
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"{NL_NAME} | Fulcrum Brief", "url": url,
+          "description": NL_LINE,
           "publisher": {"@id": S["url"] + "/#org"}, "isPartOf": {"@id": S["url"] + "/#website"}}
     body = f"""<style>.nlpage{{max-width:640px;margin:20px auto 0;text-align:left}}.nlpage h1{{font:700 clamp(40px,6vw,60px)/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:8px 0 14px}}
-.nlpage ul{{color:#E8E6E1;font-size:18px;line-height:1.5;padding-left:20px;margin:0 0 6px}}.nlpage .nl{{max-width:none;border-left-color:#F2A900}}
+.nlpage .lead{{color:#E8E6E1;font-size:22px;line-height:1.35;margin:0 0 14px}}.nlpage ul{{color:#E8E6E1;font-size:18px;line-height:1.5;padding-left:20px;margin:0 0 6px}}.nlpage .nl{{max-width:none;border-left-color:#F2A900}}
 .nlpage .nl-k,.nlpage .nl p{{display:none}}.nlpage .nl{{padding-top:16px}}.nlpage .yt{{margin-top:26px;color:#9FB0C3;font-size:15px}}.nlpage .yt .btn{{margin-top:8px}}</style>
 <div class="nlpage">
 <span class="kicker">Fulcrum Brief · Newsletter</span>
-<h1>Free weekly briefing</h1>
+<h1>{e(NL_NAME)}</h1>
+<p class="lead">{e(NL_HOOK)}</p>
 <ul>
 {f"<li><b>{e(CHECKLIST_OFFER)}</b>, one page, in your welcome email.</li>" if CHECKLIST_OFFER_ON else ""}
-<li>Every Saturday: the week's wars, war tech and spy stories, in one short email.</li>
-<li>What they mean for you: your bills, your savings, your safety.</li>
-<li>Every claim sourced. Free, and you can unsubscribe any time.</li>
+<li>What happened this week, where I think it goes next, and one five-minute thing worth doing at home.</li>
+<li>It's an email, not a web page. You won't find it anywhere else.</li>
+<li>Signed by me, not a newsroom. Hit reply and it reaches me. Free, and you can unsubscribe any time.</li>
 </ul>
 {newsletter_box("newsletter-page", view_ev="newsletter-page-signup-view", click_ev="newsletter-page-signup-click")}
 <p class="yt">Rather watch? New full briefings every Mon, Wed and Fri at 3 PM ET.<br>
 <a class="btn sub" href="https://www.youtube.com/@FulcrumBrief?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="yt-sub-newsletter-page">Subscribe on YouTube<small>It's free</small></a></p>
 <p class="muted" style="margin-top:22px"><a href="/briefings/">All briefings</a> · <a href="/news/">Newsroom</a> · <a href="/podcast/">Podcast</a> · <a href="/standards/">How we check our facts</a></p>
 </div>"""
-    return "/newsletter/", shell(S, "Free weekly briefing | Fulcrum Brief",
-                                 "Free every Saturday: the week's wars, war tech and spy stories, and what they mean for you. Sourced.",
+    return "/newsletter/", shell(S, f"{NL_NAME} | Fulcrum Brief",
+                                 NL_LINE,
                                  "/newsletter/", body, ld, S["url"] + "/og-image.png")
 
 
