@@ -269,7 +269,7 @@ def gather(S):
             desc = m["description"] if m else open(os.path.join(d, "description-live.txt"), encoding="utf-8").read()
             summary, chapters, notes = parse_description(desc)
             # the description's own newsletter line stays on YouTube; our pages have the Saturday Letter box instead (1 Jan 2027)
-            summary = [x for x in summary if not re.match(r"\s*free weekly briefing, every saturday", x, re.I)]
+            summary = [x for x in summary if not re.match(r"\s*(free weekly briefing, every saturday|the saturday letter\b)|.*fulcrumbrief\.com/newsletter", x, re.I)]
             # site.json "page_text" {old: new}: dated updates on our page while the YouTube description waits for the host (1 Jan 2027)
             for a, b in (v.get("page_text") or {}).items():
                 if not any(a in x for x in summary):
