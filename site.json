@@ -23,7 +23,12 @@
    "date": "Dec 2026",
    "title": "US Intelligence Blames Russia for the Deadly Blast in Serbia, Its Old Friend",
    "blurb": "An explosives plant near Belgrade blew up on December 12, and US intelligence, in a preliminary assessment, believes Russia was behind it. Moscow denies it, and Serbia hasn't blamed anyone. Why would Russia hit its old friend? What is known, who says what, and what it means for any country that counts on a powerful friend.",
-   "code": "33_2026-12-28_serbia-factory"
+   "code": "33_2026-12-28_serbia-factory",
+   "page_text": {
+    "that left 20 people dead": "that left 21 people dead",
+    "the death toll comes from Serbia's interior minister on December 22.": "the death toll, 21 as of December 31, 2026, comes from Serbia's interior minister. It was 20 when the video was made."
+   },
+   "correction": "Update, 1 January 2027: the death toll has risen to 21, after one of the injured died in hospital. The video says twenty, the official figure when it was made. The cause is still not established, and Moscow denies any part in it. The transcript below keeps the words as spoken."
   },
   {
    "id": "vqvcrNfg3BI",

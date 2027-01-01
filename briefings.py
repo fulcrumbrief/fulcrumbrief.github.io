@@ -268,6 +268,11 @@ def gather(S):
             m = meta.get(v["id"])
             desc = m["description"] if m else open(os.path.join(d, "description-live.txt"), encoding="utf-8").read()
             summary, chapters, notes = parse_description(desc)
+            # site.json "page_text" {old: new}: dated updates on our page while the YouTube description waits for the host (1 Jan 2027)
+            for a, b in (v.get("page_text") or {}).items():
+                if not any(a in x for x in summary):
+                    print("WARN page_text not found:", v["code"], a[:60])
+                summary = [x.replace(a, b) for x in summary]
             c.update(summary=summary, chapters=chapters, notes=notes,
                      sources=parse_sources(open(os.path.join(d, "SOURCES.md"), encoding="utf-8").read()))
             srt = os.path.join(d, "captions.en.srt")
