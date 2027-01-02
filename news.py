@@ -20,6 +20,8 @@ import briefings
 e = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 ACTOR = "fulcrumbrief.bsky.social"
+# A Bluesky post can't be edited; where a line went out of date, the newsroom shows the current wording: {post id: (old, new)}.
+FIXES = {"3n62zmghda62d": ("Cuba denies it.", "Cuba says it built drones there, strictly for defense.")}  # 2 Jan 2027, `cubadrones`
 SKIP = ("card photo", "photo:", "image:", "map:")
 
 
@@ -59,6 +61,16 @@ def batch_sources():
 
 
 def fetch(limit=80):
+    items = _fetch(limit)
+    for n in items:
+        if n["id"] in FIXES:
+            old, new = FIXES[n["id"]]
+            n["body"] = [b.replace(old, new) for b in n["body"]]
+            n["html"] = [h.replace(e(old), e(new)) for h in n.get("html") or [e(b) for b in n["body"]]]
+    return items
+
+
+def _fetch(limit=80):
     cache = os.path.join(HERE, "newsroom-cache.json")
     imgdir = os.path.join(HERE, "news", "img")
     os.makedirs(imgdir, exist_ok=True)
