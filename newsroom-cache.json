@@ -1,5 +1,40 @@
 [
  {
+  "id": "3n64r435ozp2d",
+  "body": [
+   "The US dropped its most powerful non-nuclear bomb on an Iranian island in the first hour of the strikes. The \"Mother of All Bombs\" had been used in combat once before, in Afghanistan in 2017.\n\nWashington hasn't named the island or said what's left of it. It did release the video."
+  ],
+  "html": [
+   "The US dropped its most powerful non-nuclear bomb on an Iranian island in the first hour of the strikes. The &quot;Mother of All Bombs&quot; had been used in combat once before, in Afghanistan in 2017.\n\nWashington hasn&#x27;t named the island or said what&#x27;s left of it. It did release the video."
+  ],
+  "img": "news/img/3n64r435ozp2d.jpg",
+  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n64r435ozp2d",
+  "iso": "2027-01-02T12:55:06+00:00",
+  "date": "Jan 02, 2027",
+  "sources": [
+   "https://www.dvidshub.net/video/1034786/us-forces-drop-gbu-43-massive-ordnance-air-blast-munition-iranian-island",
+   "https://www.voanews.com/a/us-confirms-mother-of-all-bombs-strike-on-iranian-island-senior-officials-reportedly-killed-in-separate-attacks/8243046.html"
+  ]
+ },
+ {
+  "id": "3n64qk7kiqk23",
+  "body": [
+   "Three US embassies were attacked by drones in one day: Riyadh, Doha and Baghdad.\n\nSaudi Arabia says the two that hit Riyadh came from Iran. Qatar says its one damaged the building. Nobody has claimed Baghdad.\n\nIran says it's going after the bases the strikes came from."
+  ],
+  "html": [
+   "Three US embassies were attacked by drones in one day: Riyadh, Doha and Baghdad.\n\nSaudi Arabia says the two that hit Riyadh came from Iran. Qatar says its one damaged the building. Nobody has claimed Baghdad.\n\nIran says it&#x27;s going after the bases the strikes came from."
+  ],
+  "img": "news/img/3n64qk7kiqk23.jpg",
+  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n64qk7kiqk23",
+  "iso": "2027-01-02T12:45:07+00:00",
+  "date": "Jan 02, 2027",
+  "sources": [
+   "https://www.arabnews.com/saudi-arabia/us-embassies-in-riyadh-doha-and-baghdad-targeted-in-iranian-drone-attacks-3018571",
+   "https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran/",
+   "https://www.iranintl.com/en/liveblog/202701023937"
+  ]
+ },
+ {
   "id": "3n63f4qazol27",
   "body": [
    "Strikes in 15 places in Iran, and it's already crossing borders. HIMARS fired toward Iran from Bahrain and Kuwait. Sirens in 131 places in Israel. Massive explosions reported in Jordan, cause not confirmed.\n\nThe fate of Iran's supreme leader: not confirmed."
@@ -1228,34 +1263,6 @@
   "img": "news/img/3n4v4edrtvy2v.jpg",
   "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4v4edrtvy2v",
   "iso": "2026-12-17T18:30:05+00:00",
-  "date": "Dec 17, 2026",
-  "sources": []
- },
- {
-  "id": "3n4uwik6dha2x",
-  "body": [
-   "419 people live in Russia's towns on Svalbard, a NATO island (Norway's count, via Newsweek 3 Dec). The 1920 treaty bans naval bases and fortifications, and a USNI Proceedings piece (May 2026) calls the islands undefended. Russia's Northern Fleet is next door."
-  ],
-  "html": [
-   "419 people live in Russia&#x27;s towns on Svalbard, a NATO island (Norway&#x27;s count, via Newsweek 3 Dec). The 1920 treaty bans naval bases and fortifications, and a USNI Proceedings piece (May 2026) calls the islands undefended. Russia&#x27;s Northern Fleet is next door."
-  ],
-  "img": "news/img/3n4uwik6dha2x.jpg",
-  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4uwik6dha2x",
-  "iso": "2026-12-17T16:45:04+00:00",
-  "date": "Dec 17, 2026",
-  "sources": []
- },
- {
-  "id": "3n4uishboos2m",
-  "body": [
-   "A Serbian explosives plant blew up two days before 16 tonnes were due to ship to a Czech arms maker that supplies Ukraine, a leaked document shows. Reuters says Europe now risks a TNT shortage for shells. Sabotage is the main theory so far. (De Re Militari, 15 Dec)"
-  ],
-  "html": [
-   "A Serbian explosives plant blew up two days before 16 tonnes were due to ship to a Czech arms maker that supplies Ukraine, a leaked document shows. Reuters says Europe now risks a TNT shortage for shells. Sabotage is the main theory so far. (De Re Militari, 15 Dec)"
-  ],
-  "img": "news/img/3n4uishboos2m.jpg",
-  "link": "https://bsky.app/profile/fulcrumbrief.bsky.social/post/3n4uishboos2m",
-  "iso": "2026-12-17T12:40:04+00:00",
   "date": "Dec 17, 2026",
   "sources": []
  }
